@@ -1,0 +1,37 @@
+name: hackathon
+services:
+  db:
+    image: mariadb:11.8.10
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-hackathon}
+      MARIADB_USER: ${MARIADB_USER:-hackathon}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Set MARIADB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env}
+      TZ: UTC
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  migrate:
+    image: redgate/flyway:11.20.2
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FLYWAY_URL: jdbc:mariadb://db:3306/${MARIADB_DATABASE:-hackathon}
+      FLYWAY_USER: ${MARIADB_USER:-hackathon}
+      FLYWAY_PASSWORD: ${MARIADB_PASSWORD:?Set MARIADB_PASSWORD in .env}
+    volumes:
+      - ./migrations:/flyway/sql:ro
+    command: migrate
+volumes:
+  mariadb_data:
