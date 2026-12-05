@@ -146,3 +146,6 @@ Unified catalog and per-store baskets: [operation/API guide](docs/CANONICAL_BASK
 Windows V18 deployment and the six-item partial-basket investigation: [list-coverage-04 handoff](docs/handoffs/2026-12-05-list-coverage-04.md). Its local catalog is separate from the Linux deployment; remaining matching defects and physical-price coverage limits are documented explicitly.
 
 The recommend-06 upgrade adds V19 taxonomy repairs and relevant broad-list suggestions. Live startup enables `PLANNING_ESTIMATES_ENABLED=true`: missing shop prices use separately labeled planning estimates derived from existing product prices. Availability and unknown deposits remain explicit; observed source data is preserved. Set the flag false to restore strict listing-evidence estimates. See [the updated guide](docs/CANONICAL_BASKETS.md) and [ADR-0005](docs/decisions/ADR-0005-planning-recommendations.md).
+
+
+For the investor-oriented intelligence dashboard, verified demo journey and public-tunnel checks, see [showcase notes](docs/SHOWCASE.md).

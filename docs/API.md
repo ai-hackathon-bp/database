@@ -73,3 +73,8 @@ OpenRouter mode uses `aiProvider=openrouter` in `/auth/config` and `matchingProv
 ## Planning recommendations (recommend-06)
 
 Comparison lines optionally add `planningEstimate`, `assortmentUnconfirmed`, `depositUnconfirmed`, `referenceOfferKeys` and `chainPriceFactor`. A planning line is `priceStatus=ESTIMATED`, `estimateMethod=PLANNING_MARKET_MEDIAN`; physical `evidenceIds` remains empty and an unconfirmed assortment has no `listingEvidenceId`. Its range/score are heuristic, not verified prices or stock. Basket summaries add `planningEstimateItems`, `assortmentUnconfirmedItems` and `depositUnconfirmed`. Known deposits are included; unknown fees may be additional. Existing `ESTIMATED_COMPLETE`, verified-only savings and owner checks remain. No endpoint or mandatory client input is added. See CANONICAL_BASKETS.md and ADR-0005 for evidence ordering and calculation.
+
+
+### Asynchronous catalog maintenance (administrator only)
+- `POST /admin/catalog/canonicalize/jobs?dryRun=true&limit=100`: HTTP202 `{id,status,dryRun,startedAt,finishedAt,result,error}`. Status is RUNNING, COMPLETE or FAILED. Requires CSRF. Busy =>409; limit outside1–1000=>400.
+- `GET /admin/catalog/canonicalize/jobs/latest`: same job snapshot; HTTP204 if this process has no job. Never starts work. One job per process; latest status is in memory and cleared on restart. Existing synchronous endpoint remains compatible.

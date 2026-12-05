@@ -55,3 +55,12 @@ Catalog matching intentionally defers uncertain identities; an incomplete feed o
 From `frontend`, run `node scripts/verify-unified-baskets.mjs` against the cloud/live deployment (`BASE_URL` defaults to localhost:5173). It creates a disposable owner, saves real milk and dietary-labeled frankfurter preferences, resolves `tej`/`virsli` through DeepSeek, compares real nearby stores, checks price/listing provenance and session preferred-vs-selected products, inspects desktop/mobile layouts, and deletes the owner afterward. Reports/screenshots stay in ignored `database/.tools/unified-baskets`. No synthetic prices are inserted by this script.
 
 Production backup and merge audit results are retained outside Git. The [release handoff](handoffs/2026-12-05-unified-baskets-01.md) records measured maintenance, cloud inference, test and source coverage results. The 81,418 pre-migration real product records include inactive historical catalog rows; 66,507 were active. Physical-store offer counts are deliberately separate from online/chain listing counts.
+
+
+## Developer preview over a public proxy
+
+The developer page submits `POST /api/v1/admin/catalog/canonicalize/jobs?dryRun=true&limit=100` and receives HTTP 202 immediately. It polls `GET /api/v1/admin/catalog/canonicalize/jobs/latest` for RUNNING, COMPLETE or FAILED; a completed job contains the existing canonicalization result. Apply uses the same endpoint with `dryRun=false`. Administrator authorization and POST CSRF remain mandatory; limits are 1–1000 and concurrent submissions return 409.
+
+One job runs per backend process; polling does not rescan the catalog. Latest status survives browser reloads but is cleared by a backend restart (GET returns 204 when absent). Run a fresh preview after restart. Merge transactions and their database audit remain durable. The synchronous `/catalog/canonicalize` endpoint stays available for the existing CLI. This deployment uses one backend instance.
+
+Read-only browser verification from frontend: `BASE_URL=http://localhost:5173 BASKETTWIN_ENV_FILE=../database/.env node scripts/verify-catalog-maintenance.mjs`. It checks prompt acceptance, actual completion and page-reload recovery without applying merges or refreshing sources.
