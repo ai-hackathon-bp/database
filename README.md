@@ -6,7 +6,7 @@ A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and Maria
 
 ## Real shops, products and prices
 
-For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. Add `-f compose.ai.yaml` to the shell command to retain local AI inference. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
+For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. The live scripts enable actual local AI for typed lists and images by default (`--mock` / `-Mock` is available for tests). Full catalog collection traverses every public page without the former product/page cutoff and resumes after interruptions. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
 
 Shopping-list and receipt upload screens accept copied images with **Ctrl+V / ⌘V** or **Paste an image**, alongside file/camera input.
 
@@ -20,7 +20,7 @@ Clone `backend`, `frontend`, `database` and `ai-runtime` from https://github.com
 
 Use Docker Compose v2.30+. Windows GPU access requires Docker Desktop WSL2 and a compatible driver. Open http://localhost:5173. Shopping starts as a private guest; registration is optional. Uploaded images invoke the local model; review every result. Explicit example buttons use labelled synthetic fixtures. Model weights download once (about 1.9 GB) and persist in a Docker volume. Prices and demo stores remain synthetic; map tiles may use the network.
 
-See [runtime setup and model lock](https://github.com/ai-hackathon-bp/ai-runtime), [AI contracts](docs/AI_INTEGRATION.md), and [decision](docs/decisions/ADR-0002-local-ai-runtime.md). First startup may take several minutes. Manual entry remains available during model outages.
+See [runtime setup and model lock](https://github.com/ai-hackathon-bp/ai-runtime), [AI contracts](docs/AI_INTEGRATION.md), and [decision](docs/decisions/ADR-0002-local-ai-runtime.md). First startup may take several minutes. Saved items remain manually editable during model outages; new free-text extraction in local-AI mode requires the runtime.
 
 ## Start deterministic mock demo / CI
 
@@ -114,7 +114,7 @@ External sources and scheduled refresh are **off by default**. CSV/JSON imports 
 
 Set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` (at least 12 characters) before first startup to create an administrator. This never promotes an existing ordinary account. Admins can view ingestion diagnostics, refresh sources and upload validated price files. Registration and demo sessions always create ordinary users.
 
-OFF metadata and Open Prices observations are cached in separate provenance tables; they are not silently merged into the curated catalog or treated as live store prices. GVH, retailer and aggregator adapters remain disabled pending verified access. See [data source research](docs/DATA_SOURCES.md) and [the import example](docs/price-import.example.json).
+OFF metadata and Open Prices observations are cached in separate provenance tables; they are not silently merged into the curated catalog or treated as live store prices. The live overlay enables the verified GVH, Auchan, GRoby, Coop, Lidl, Penny and SPAR integrations; restricted aggregator interfaces remain visibly disabled. See [data source research](docs/DATA_SOURCES.md) and [the import example](docs/price-import.example.json).
 
 ## Project guide
 

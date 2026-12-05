@@ -8,7 +8,7 @@ The twin models observed purchasing behavior, not psychological traits. It does 
 
 Each inferred preference exposes product/brand/package, observation count, most recent purchase, source, score, heuristic confidence, and evidence receipt IDs. Store choices and spending are retained through receipts/sessions. Average observed spending and receipt counts are calculated from confirmed history; speculative price sensitivity, psychological attributes, and predicted shopping frequency are not inferred.
 
-## Deterministic algorithm
+## Deterministic evidence scoring
 
 For each product, only distinct confirmed receipt IDs count as observations. Multiple lines of the same product on one receipt cannot inflate frequency. Purchases predating a twin reset are excluded by their confirmation timestamps.
 
@@ -20,7 +20,11 @@ The recency bonus is below one whole observation, so repeated confirmed evidence
 
 Product/brand/package preferences are currently represented by the same selected product record. Separate category-level brand/package editing is deferred. Exact package arithmetic still uses the selected product’s standardized amount, unit and multipack count.
 
-## Required scenario
+## Local AI uses this user’s context
+
+In Ollama mode the model receives requested quantity/unit, compatible real catalog candidates and this user’s saved defaults/confirmed purchase counts. Retrieval filters hard constraints before top-K across the full catalog. The model selects a supplied product ID; it can retain the habitual brand/variant while adapting package size. A guess without personal evidence is labeled `LOCAL_AI_GUESS`; evidence-backed context is labeled `LOCAL_AI_PERSONALIZED`. It never invents receipt history or prices. Matching is committed only if list, preferences and dietary settings have not changed during inference.
+
+## Deterministic demo scenario
 
 The isolated demo starts with two confirmed Coca-Cola receipts. Its score is just over 2. A first Pepsi receipt has score just over 1 and cannot displace Coca-Cola. After three distinct confirmed Pepsi receipts, its score is just over 3 and it becomes the next cola match. Explanations use the actual receipt count, not a fabricated “last five” claim.
 
@@ -28,7 +32,7 @@ Confirmation locks the user row, then the owned receipt, inserts unique events, 
 
 ## User control
 
-- **Always prefer:** saves an explicit product preference for that category.
+- **Prefer by default:** saves a product as guidance for brand, variant and usual package in that category. Current-item brand/dietary/quantity requirements take precedence; choosing an exact product on the current list remains a hard choice.
 - **Reject:** prevents that product appearing in matching, including after a rebuild.
 - **Allow again:** removes the rejection.
 - **Return to learning:** removes the explicit override.

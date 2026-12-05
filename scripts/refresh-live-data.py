@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authenticated manual/cron refresh. Uses the same bounded jobs as the developer page."""
+"""Authenticated manual/cron refresh. Uses the same resumable full-catalog jobs as the developer page."""
 import argparse
 import http.cookiejar
 import json
@@ -18,7 +18,7 @@ parser.add_argument('--source', default='all')
 parser.add_argument('--sample', action='store_true')
 parser.add_argument('--status', action='store_true')
 parser.add_argument('--wait', action='store_true')
-parser.add_argument('--timeout', type=int, default=3600)
+parser.add_argument('--timeout', type=int, default=86400)
 args = parser.parse_args()
 settings = {}
 if args.env_file:

@@ -2,7 +2,7 @@
 
 ## Explicitly mocked or synthetic
 
-- AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=ollama performs actual local vision extraction and ambiguous catalog matching; evidence ranking and basket recommendations are named deterministic rules.
+- AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=ollama performs actual local text/vision extraction and personalized catalog matching; evidence ranking and basket recommendations are named deterministic rules.
 - In mock mode, arbitrary images produce manual drafts. In local-AI mode, uploaded pixels are interpreted and always require review.
 - The explicit demo catalog has 108 synthetic products and 12 synthetic stores. LIVE_CATALOG=true excludes synthetic products/stores from new searches while preserving existing histories. Real price collection and mock/local image inference are independently configured.
 - Optional account demo users receive two seeded Coca-Cola receipts. Automatic guests have no fabricated history. Three bundled Pepsi fixtures remain explicit examples.
@@ -14,7 +14,7 @@ Authenticated owner-scoped data, private files, list correction, product candida
 
 ## Boundaries
 
-- The live overlay enables verified GVH exact-shop observations, official Lidl/Penny promotions, Auchan/Coop/GRoby online listings and SPAR leaflet links. Collection is bounded by region/pages/records. Cashmap and blocked direct retailer feeds remain disabled; authorized CSV/JSON import is available. See LIVE_DATA.md.
+- The live overlay enables verified GVH exact-shop observations, official Lidl/Penny promotions, Auchan/Coop/GRoby online listings and SPAR leaflet links. Full public catalogs use uncapped pagination/sitemap traversal with durable progress and verified completion; physical quotes are fetched for selected products/shops. Cashmap and blocked direct retailer feeds remain disabled; authorized CSV/JSON import is available. See LIVE_DATA.md.
 - OFF metadata and Open Prices observations are isolated, cached provenance, not automatically merged current offers. Human mapping and licensing review are needed before promoting external records into a mixed catalog.
 - No guaranteed stock, driving/walking route or multistore optimization. Distances are Haversine straight lines.
 - No loyalty membership profile; all conditional offers are conservatively excluded. Explicit product choices affect all stores in a comparison so quantities/products remain comparable.
@@ -24,8 +24,8 @@ Authenticated owner-scoped data, private files, list correction, product candida
 - Reconciliation allows manually confirmed equivalent-category choices; it does not automatically prove nutritional/formulation equivalence. Human confirmation is essential.
 - Guests recover via an HttpOnly token whose hash is stored in MariaDB (180 days); clearing cookies loses anonymous access. Optional registration preserves the same user and data. Account-demo users can register to retain access.
 - Upload/image retention defaults to 30 days; account deletion removes uploads. A process crash between file write and DB persistence can leave an orphan file; a future orphan sweeper would harden production storage.
-- Source synchronization uses one-replica locks and configurable default/per-source freshness thresholds. Rate limiting is process-local. External cache pages are bounded, not comprehensive imports.
+- Source synchronization uses one-replica locks and configurable default/per-source freshness thresholds. Rate limiting is process-local. Optional OFF/Open Prices metadata caches remain bounded; the live retailer/GVH catalog collectors traverse their complete public feeds.
 - Pagination is fixed-size, page-based; frontend history shows the latest 50 rows and does not yet provide a paging UI.
 - Java REST read projections are maps; typed write DTOs, typed AI contracts and documented frontend types are provided. Full generated OpenAPI response types are deferred.
 - No password-reset/email verification or persistent web push; the demo and in-app reminders do not need third-party identity or delivery services.
-- Actual local Ollama integration has separate validation documented in AI_INTEGRATION.md; this live-data change verifies clipboard transport and real-price provenance, not model accuracy.
+- Actual local Ollama integration has separate validation documented in AI_INTEGRATION.md; the personalized-AI smoke checks actual inference on Hungarian text, isolated user defaults and no-history guesses. Model quality still requires human review.

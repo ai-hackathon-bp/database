@@ -7,3 +7,5 @@ uploads/
 test-results/
 playwright-report/
 *.log
+__pycache__/
+*.pyc

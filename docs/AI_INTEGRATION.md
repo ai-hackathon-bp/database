@@ -41,12 +41,23 @@ Example intention:
 
 ## Local Ollama mode
 
-Uploaded images always invoke actual inference, including old fixture images. Only explicit demo buttons bypass the model and retain mocked=true. Manual text uses named rules, mocked=false. Preference inference and recommendations are deterministic rules over confirmed data, not additional LLM agents.
+Uploaded images always invoke actual inference, including old fixture images. Only explicit demo buttons bypass the model and retain mocked=true. Typed text also invokes the real local model: Hungarian fractions, decimal commas, unit quantities and catalog search terms are extracted with provenance. Preference inference and recommendations are deterministic rules over confirmed data, not additional LLM agents.
 
-The runtime receives bounded JPEG pixels with metadata removed, strict JSON schemas and no tools. Backend checks output types, quantity/price bounds, dates, currency and supplied candidate IDs. No AI-generated catalog IDs or prices enter basket arithmetic. Receipt product matching remains a human catalog choice before learning. Shopping matching preserves explicit choices and evidence, then uses local inference among compatible candidates with the original item description and requested quantity.
+The runtime receives bounded JPEG pixels with metadata removed, strict JSON schemas and no tools. Backend checks output types, quantity/price bounds, dates, currency and supplied candidate IDs. No AI-generated catalog IDs or prices enter basket arithmetic. Receipt product matching remains a human catalog choice before learning. Shopping matching preserves explicit choices and evidence, then uses local inference among compatible candidates with the original item description and requested quantity. Retrieval searches the full catalog before ranking and truncation; brand/dietary/rejection constraints apply before the shortlist. The model receives only this user’s saved defaults and confirmed purchase evidence, including usual packages/variants. A saved default guides brand and variant while an explicit current-item choice is enforced. Defaults may adapt to an explicitly requested package; they are not an unconditional “always buy this SKU” command.
 
-One inference at a time; overload returns 429. Unavailable runtime returns 503; incomplete or invalid output returns 502; unsupported receipt currency returns 422. Manual input remains available. Image inference timeout: 180 seconds; each catalog selection: 15 seconds; total resolve bounded around 170 seconds. Browser/proxy allow 200/195 seconds. No automatic cloud or mock fallback.
+One inference at a time; overload returns 429. Unavailable runtime returns 503; incomplete or invalid output returns 502; unsupported receipt currency returns 422. Existing items remain editable and support explicit catalog choices. New free-text lists require local inference in Ollama mode. Image inference timeout: 180 seconds; each text/model call: 55 seconds; a resolve operation has a 165-second work budget. Browser/proxy allow 200/195 seconds. No automatic cloud or mock fallback.
 
 V6 persists list extraction provider/mocked/warning so provenance survives refresh. Receipt provenance was already persisted. The model can misread small text, handwriting, dates, deposits and discounts. Long receipts may exceed the 50-line/1800-output-token budget and need cropping or manual entry. Confidence is heuristic, not calibrated probability.
 
 Provider contract tests use a local HTTP stub without a model download. Run actual inference with `node scripts/verify-local-ai.mjs` from frontend against the AI-enabled stack. This generates new synthetic Hungarian list/receipt images and checks output/provider, timings, product matching, comparison and receipt deduplication.
+
+
+## Personalized catalog matching
+
+V8 persists `matchingProvider` and `matchingContext` with selected products and alternatives. Context contains the owner’s preference product IDs, receipt evidence IDs, retrieved candidate count and requested quantity/unit. `LOCAL_AI_PERSONALIZED` means this user’s persisted defaults/history were supplied; `LOCAL_AI_GUESS` explicitly means no personal history was available. Both require review and use uncalibrated confidence. Unknown package sizes are labeled, not invented.
+
+Inference occurs outside database transactions. A short commit checks list version, twin version and dietary settings under the owner lock, so edits, reset, receipt confirmation or preference changes during inference reject stale results instead of overwriting them. Manual current-item selection bypasses semantic selection and remains subject to hard constraints.
+
+The model is never allowed to invent a product ID or a price. Catalog search and monetary calculations remain backend operations. Changing habits updates per-user evidence/context; no shared model fine-tuning or cross-user conversation memory is used. Local CPU inference can take tens of seconds per item; long lists may need splitting or manual catalog choices.
+
+Real-model validation: `node scripts/verify-personalized-ai.mjs` in frontend. Unit/integration tests also exercise owner isolation, retrieval beyond the former 100-product cutoff, hard constraints before top-K, supplied-ID validation and stale quote snapshot ordering.

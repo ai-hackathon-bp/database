@@ -58,3 +58,12 @@ GET /auth/config reports aiProvider=mock or ollama. Uploaded scans invoke local 
 ## Administrator developer tools
 
 When DEV_TOOLS_ENABLED=true, ADMIN sessions can GET `/api/v1/admin/dev/state` (jobs, runs, bounds, counts, schedule), GET `/samples?source=gvh`, GET `/documents`, and POST `/refresh?source=all&sample=true`. Refresh returns HTTP 202 and a durable job ID immediately; poll state. POST requires CSRF. Unsupported/disabled sources return 400, an active job returns 409. The developer page is `/dev`; ordinary users cannot access the API. `/auth/config` adds `catalogMode` and `devTools`.
+
+
+## Full catalog coverage and personalized matching
+
+`GET /admin/dev/state` adds `collectionMode` and `catalogCrawls`: `sourceId`, `status`, `cataloguedProducts`, `discoveredPages`, `completedPages`, `failedPages`, `unavailablePages`, timestamps and `errorReason`. Full `sample=false` refresh has no page/product cap. `sample=true` remains a small diagnostic request. COMPLETE describes the accessible source feed; SPAR is explicitly document-only.
+
+Products add `catalogActive` (inactive source records are retained for existing references but excluded from new live searches) and `packageKnown`; false prohibits price arithmetic even though legacy numeric fields remain populated. List items add `matchingProvider` and a JSON-string `matchingContext` with owner-scoped preference product/evidence IDs and requested quantity/unit. Local match types are `LOCAL_AI_PERSONALIZED`, `LOCAL_AI_GUESS` or `UNRESOLVED`; explicit current-item choices retain deterministic provenance. In Ollama mode typed lists also invoke the model. Inference commits are conditional on unchanged list/twin/settings state (409 on conflicting edits).
+
+Comparison creation and recalculation may return `quoteWarnings` when exact-shop refresh fails or exceeds its 20-second budget; valid cached observations remain eligible. Reading an existing comparison performs no retailer network calls. V10 orders overlapping snapshots, including empty responses, by their fetch-start time to prevent stale withdrawal/restoration.
