@@ -50,3 +50,7 @@ Explicit preference: `POST /digital-twin/preferences` with `{productId,action:"P
 Source imports are multipart `file` in CSV/JSON. The result is `{imported,duplicates,errors:[{row,message}]}`; provenance and immutable observation IDs are retained. External reads never automatically transmit user receipts or lists.
 
 Frontend response types are hand-maintained in `frontend/src/types/index.ts`; automated OpenAPI type generation is deferred because read projections currently have flexible response schemas.
+
+## Mobile and local AI additions (2026-12-05)
+POST /auth/guest creates/restores an owner-scoped guest; optional registration upgrades it. GET/PUT /shopping-lists/{id}/preferences persists location/chains/ranking. GET /shopping-lists/{id}/comparison returns the latest owned comparison. GET /shopping-sessions lists owned sessions; estimatedTotal is a snapshot.
+GET /auth/config reports aiProvider=mock or ollama. Uploaded scans invoke local inference in Ollama mode; explicit fixture requests remain synthetic. Shopping-list GET responses retain extraction.provider, extraction.mocked and extraction.warning after refresh. AI busy/unavailable/invalid/currency responses are 429/503/502/422 with existing safe error shape. Receipt human review/confirmation and owner checks are unchanged.

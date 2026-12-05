@@ -1,3 +1,5 @@
+> 2026-12-05 update: local-ai-01 adds actual local Ollama vision and constrained catalog matching, guest-first mobile UX, and a fourth ai-runtime repository. See the latest local-ai-01 handoff for verification and commits. The original implementation checklist below describes the earlier mock baseline.
+
 # Implementation status
 
 Verified locally on 5 December 2026 (Europe/Budapest).

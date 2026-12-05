@@ -1,0 +1,19 @@
+services:
+  ollama:
+    extends:
+      file: ../ai-runtime/compose.yaml
+      service: ollama
+  model-init:
+    extends:
+      file: ../ai-runtime/compose.yaml
+      service: model-init
+  backend:
+    environment:
+      AI_PROVIDER: ollama
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen3-vl:2b-instruct-q4_K_M
+      OLLAMA_TIMEOUT_SECONDS: "180"
+    depends_on:
+      model-init: {condition: service_completed_successfully}
+volumes:
+  models:

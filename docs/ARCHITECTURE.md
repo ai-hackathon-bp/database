@@ -10,7 +10,7 @@ flowchart LR
   API --> Receipts[Receipt review and confirmation]
   API --> Twin[Digital Twin service]
   Shopping --> Calc[BigDecimal basket calculator]
-  Shopping --> AI[Typed AI interfaces · mock implementations]
+  Shopping --> AI[Typed providers · local Ollama or explicit mock mode]
   Receipts --> AI
   Receipts --> Twin
   Twin --> AI
@@ -113,3 +113,6 @@ A comparison is a persisted reference to a list and geographic query; fetching i
 ## Operational boundaries
 
 One application replica is the intended deployment. In-process per-source locks prevent concurrent syncs; multiple replicas would require a DB lease. External network calls are opt-in and do not run during startup. ECS structured logs carry correlation IDs; user receipt images and precise locations are not logged. Retention runs at 04:30 Budapest time. Public health reveals status only; detailed source diagnostics require admin authorization.
+
+## Local AI deployment
+Fourth sibling repository ai-runtime pins Ollama and Qwen3-VL. Its private service receives owner-authorized image bytes through the Java provider, with JSON schemas and server validation. Model initialization and warmup complete before backend startup. Explicit choices, dietary constraints, purchase evidence and all financial calculations remain deterministic. See AI_INTEGRATION.md and decisions/ADR-0002-local-ai-runtime.md. V6 records list extraction provenance; V4/V5 introduce guest recovery, search preferences and session estimates.

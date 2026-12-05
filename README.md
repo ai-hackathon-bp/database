@@ -2,9 +2,21 @@
 
 **Your shopping list. Your preferences. The best basket near you.**
 
-A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; all five AI providers are deterministic, explicitly labelled placeholders. No paid AI integration or API key is required.
+A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; local Ollama vision reads shopping lists and receipts and suggests compatible catalog products. Pricing and confirmed-evidence ranking remain deterministic. No paid AI integration or API key is required.
 
-## Start the application
+## Start with local AI
+
+Clone `backend`, `frontend`, `database` and `ai-runtime` from https://github.com/ai-hackathon-bp as sibling directories. From `database`:
+
+- Windows NVIDIA: `./scripts/start-local-ai.ps1`. If 8080 is occupied, add `-BackendPort 8081`. CPU-only: add `-Cpu`.
+- Linux/macOS CPU: `sh scripts/start-local-ai.sh`.
+- Linux NVIDIA: `sh scripts/start-local-ai.sh -f ../ai-runtime/compose.nvidia.yaml` after installing NVIDIA Container Toolkit.
+
+Use Docker Compose v2.30+. Windows GPU access requires Docker Desktop WSL2 and a compatible driver. Open http://localhost:5173. Shopping starts as a private guest; registration is optional. Uploaded images invoke the local model; review every result. Explicit example buttons use labelled synthetic fixtures. Model weights download once (about 1.9 GB) and persist in a Docker volume. Prices and demo stores remain synthetic; map tiles may use the network.
+
+See [runtime setup and model lock](https://github.com/ai-hackathon-bp/ai-runtime), [AI contracts](docs/AI_INTEGRATION.md), and [decision](docs/decisions/ADR-0002-local-ai-runtime.md). First startup may take several minutes. Manual entry remains available during model outages.
+
+## Start deterministic mock demo / CI
 
 Prerequisites: Docker Engine/Desktop and Docker Compose v2. Ports 5173, 8080 and 3306 must be available.
 
@@ -17,7 +29,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open [BasketTwin](http://localhost:5173). Choose **Explore the demo** to create your own isolated demo user with two synthetic Coca-Cola receipts. No shared demo password is needed. The database and private upload directories use persistent Docker volumes.
+Open [BasketTwin](http://localhost:5173). A private guest is created automatically without fabricated purchase history. The optional account demo entry seeds historical examples. The database and private upload directories use persistent Docker volumes.
 
 - Frontend: http://localhost:5173
 - Backend readiness: http://localhost:8080/actuator/health
@@ -107,7 +119,7 @@ OFF metadata and Open Prices observations are cached in separate provenance tabl
 - [Mocks and limitations](docs/MOCKS_AND_LIMITATIONS.md)
 - [Implementation and verification status](docs/IMPLEMENTATION_STATUS.md)
 
-The three Git repositories are cloned side by side. This `database` repository contains the full Compose stack, environment template, documentation, demo fixtures and persistence check. [Backend](https://github.com/ai-hackathon-bp/backend) and [frontend](https://github.com/ai-hackathon-bp/frontend) own their respective code and build workflows. This repository runs the cross-repository Playwright workflow against their `main` branches.
+The four Git repositories are cloned side by side. This `database` repository contains the full Compose stack, environment template, documentation, demo fixtures and persistence check. [Backend](https://github.com/ai-hackathon-bp/backend) and [frontend](https://github.com/ai-hackathon-bp/frontend) own their respective code and build workflows. This repository runs the cross-repository Playwright workflow against their `main` branches.
 
 The authoritative schema is [the backend Flyway migration directory](https://github.com/ai-hackathon-bp/backend/tree/main/src/main/resources/db/migration). The backend applies migrations before startup. The old `migrations/V202612040001__baseline.sql` is preserved as a historical bootstrap artifact and is not run by this Compose stack. Do not copy or apply it to the BasketTwin schema. The original scaffold history and team collaboration records are retained.
 

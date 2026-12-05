@@ -2,11 +2,11 @@
 
 ## Explicitly mocked or synthetic
 
-- All five AI providers: shopping-list extraction, receipt extraction, product matching, preference inference and shopping recommendation wording.
-- No arbitrary image is interpreted. Unknown images produce empty manual drafts with warnings.
+- AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=ollama performs actual local vision extraction and ambiguous catalog matching; evidence ranking and basket recommendations are named deterministic rules.
+- In mock mode, arbitrary images produce manual drafts. In local-AI mode, uploaded pixels are interpreted and always require review.
 - 108 demo products, 12 demo stores, all demo prices, one conditional-price example, and the missing-stock scenario.
-- Two initial Coca-Cola receipts per new isolated demo user; three bundled Pepsi receipt fixtures.
-- Fixture hashes select deterministic responses; this is not OCR.
+- Optional account demo users receive two seeded Coca-Cola receipts. Automatic guests have no fabricated history. Three bundled Pepsi fixtures remain explicit examples.
+- Explicit fixture buttons produce synthetic data. Uploaded fixture images also use actual inference in Ollama mode.
 
 ## Working application behavior
 
@@ -19,10 +19,10 @@ Authenticated owner-scoped data, private files, list correction, product candida
 - No guaranteed stock, driving/walking route or multistore optimization. Distances are Haversine straight lines.
 - No loyalty membership profile; all conditional offers are conservatively excluded. Explicit product choices affect all stores in a comparison so quantities/products remain comparable.
 - English interface; saved language preference and a text resource module prepare translation. Hungarian list content and grocery aliases are supported. Full Hungarian UI translation is outstanding.
-- JPG, PNG and WebP uploads only; no PDF/OCR engine. Signature and MIME checks do not replace malware scanning or full image transcoding for a public production service.
+- JPG, PNG and WebP uploads only; no PDF input. Local vision uses bounded ImageIO decoding and re-encoding. Signature and MIME checks do not replace malware scanning or full image transcoding for a public production service.
 - Product inference is heuristic, catalog-bound, and not probabilistically calibrated. Separate learned brand/package controls, price-sensitivity inference, predicted frequency and store ranking are deferred.
 - Reconciliation allows manually confirmed equivalent-category choices; it does not automatically prove nutritional/formulation equivalence. Human confirmation is essential.
-- Demo sessions are isolated users, not shared credentials. Their session cookie does not survive a backend restart; ordinary registered users can sign in again and retain all data. Demo user records still persist in MariaDB.
+- Guests recover via an HttpOnly token whose hash is stored in MariaDB (180 days); clearing cookies loses anonymous access. Optional registration preserves the same user and data. Account-demo users can register to retain access.
 - Upload/image retention defaults to 30 days; account deletion removes uploads. A process crash between file write and DB persistence can leave an orphan file; a future orphan sweeper would harden production storage.
 - Source synchronization uses one-replica locks and configurable default/per-source freshness thresholds. Rate limiting is process-local. External cache pages are bounded, not comprehensive imports.
 - Pagination is fixed-size, page-based; frontend history shows the latest 50 rows and does not yet provide a paging UI.

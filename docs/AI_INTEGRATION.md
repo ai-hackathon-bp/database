@@ -1,6 +1,6 @@
 # AI integration contracts
 
-The only current provider selection is `AI_PROVIDER=mock`. No provider SDK, key, paid endpoint or external OCR is used. Setting an unsupported provider fails startup rather than silently pretending to use it.
+Supported modes: `AI_PROVIDER=mock` for deterministic tests and `AI_PROVIDER=ollama` for local Qwen3-VL image transcription and bounded product matching. Use the README local-AI startup scripts. No cloud API key is needed. Unsupported providers fail startup.
 
 Every provider is a constructor-injected Java interface under `com.baskettwin.ai.contract`. Typed inputs and outputs are nested Java records in `ai.dto.AiModels`. Implementations use `@ConditionalOnProperty(name="app.ai-provider",havingValue="mock")`.
 
@@ -33,10 +33,20 @@ Example intention:
 
 1. Implement the same interface and return the same records, including provenance and honest confidence/status.
 2. Register the bean conditionally for a new `app.ai-provider` value. Keep the existing mocks for reproducible tests.
-3. A real extraction implementation can resolve the input file hash through the authorized storage boundary; do not make uploads publicly accessible. Extend the input record with a server-owned storage handle if streaming bytes is required. No controller, table or frontend change is needed for existing response fields.
+3. Read image bytes via `UploadStorage.read(userId, fileId)` after owner checks. Never resolve a hash without its owner. Do not expose private uploads publicly. ExtractionInput carries private bytes and redacts its string representation.
 4. Validate all untrusted provider output before persistence. Preserve explicit brand/dietary constraints; use unresolved status when requirements cannot be met.
 5. Preserve human review before receipt confirmation. Never allow the external model to write purchase evidence directly.
 6. Keep price arithmetic outside the provider, enforce timeouts/retries, and add privacy consent and retention design before enabling external personal-data processing.
 7. Run the existing contracts, pricing and learning tests, then add provider-specific fixture tests.
 
-The current version intentionally does **not** satisfy real AI execution judging criteria. It supplies replaceable contracts and the working application loop for that next phase.
+## Local Ollama mode
+
+Uploaded images always invoke actual inference, including old fixture images. Only explicit demo buttons bypass the model and retain mocked=true. Manual text uses named rules, mocked=false. Preference inference and recommendations are deterministic rules over confirmed data, not additional LLM agents.
+
+The runtime receives bounded JPEG pixels with metadata removed, strict JSON schemas and no tools. Backend checks output types, quantity/price bounds, dates, currency and supplied candidate IDs. No AI-generated catalog IDs or prices enter basket arithmetic. Receipt product matching remains a human catalog choice before learning. Shopping matching preserves explicit choices and evidence, then uses local inference among compatible candidates with the original item description and requested quantity.
+
+One inference at a time; overload returns 429. Unavailable runtime returns 503; incomplete or invalid output returns 502; unsupported receipt currency returns 422. Manual input remains available. Image inference timeout: 180 seconds; each catalog selection: 15 seconds; total resolve bounded around 170 seconds. Browser/proxy allow 200/195 seconds. No automatic cloud or mock fallback.
+
+V6 persists list extraction provider/mocked/warning so provenance survives refresh. Receipt provenance was already persisted. The model can misread small text, handwriting, dates, deposits and discounts. Long receipts may exceed the 50-line/1800-output-token budget and need cropping or manual entry. Confidence is heuristic, not calibrated probability.
+
+Provider contract tests use a local HTTP stub without a model download. Run actual inference with `node scripts/verify-local-ai.mjs` from frontend against the AI-enabled stack. This generates new synthetic Hungarian list/receipt images and checks output/provider, timings, product matching, comparison and receipt deduplication.
