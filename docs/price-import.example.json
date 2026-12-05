@@ -1,0 +1,21 @@
+[
+  {
+    "externalId": "authorized-export-2026-12-04-store-1-product-1",
+    "productId": "1",
+    "storeId": "1",
+    "amount": "695.00",
+    "deposit": "50.00",
+    "currency": "HUF",
+    "scope": "PHYSICAL_STORE",
+    "priceType": "REGULAR",
+    "membershipRequired": "false",
+    "conditions": "",
+    "availability": "UNKNOWN",
+    "observedAt": "2026-12-04T08:00:00Z",
+    "validFrom": "2026-12-04T00:00:00Z",
+    "validUntil": "2026-12-05T23:59:59Z",
+    "sourceUrl": "fixture://import-example",
+    "quality": "SYNTHETIC",
+    "synthetic": "true"
+  }
+]

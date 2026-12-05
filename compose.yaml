@@ -1,0 +1,66 @@
+name: baskettwin
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-baskettwin}
+      MARIADB_USER: ${DB_USER:-baskettwin}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-local-demo-password}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-local-root-password}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["127.0.0.1:${DB_PORT:-3306}:3306"]
+    volumes: ["database:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ../backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      DB_HOST: mariadb
+      DB_NAME: ${DB_NAME:-baskettwin}
+      DB_USER: ${DB_USER:-baskettwin}
+      DB_PASSWORD: ${DB_PASSWORD:-local-demo-password}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      PRICE_SYNC_CRON: ${PRICE_SYNC_CRON:-0 0 5 * * *}
+      SOURCE_STALE_HOURS: ${SOURCE_STALE_HOURS:-}
+      UPLOAD_RETENTION_DAYS: ${UPLOAD_RETENTION_DAYS:-30}
+      PRICE_STALE_THRESHOLD_HOURS: ${PRICE_STALE_THRESHOLD_HOURS:-48}
+      OVERPASS_URL: ${OVERPASS_URL:-https://overpass.private.coffee/api/interpreter}
+      SOURCE_CONTACT: ${SOURCE_CONTACT:-local-development}
+      UPLOAD_DIRECTORY: /data/uploads
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      PRICE_SYNC_ENABLED: ${PRICE_SYNC_ENABLED:-false}
+      OPEN_FOOD_FACTS_ENABLED: ${OPEN_FOOD_FACTS_ENABLED:-false}
+      OPEN_PRICES_ENABLED: ${OPEN_PRICES_ENABLED:-false}
+      OSM_ENABLED: ${OSM_ENABLED:-false}
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["uploads:/data/uploads"]
+    depends_on:
+      mariadb: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        VITE_MAP_TILE_URL: ${MAP_TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}
+    ports: ["127.0.0.1:5173:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  database:
+  uploads:

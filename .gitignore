@@ -1,0 +1,9 @@
+.env
+node_modules/
+dist/
+target/
+.tools/
+uploads/
+test-results/
+playwright-report/
+*.log
