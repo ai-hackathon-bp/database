@@ -140,3 +140,5 @@ The four Git repositories are cloned side by side. This `database` repository co
 The authoritative schema is [the backend Flyway migration directory](https://github.com/ai-hackathon-bp/backend/tree/main/src/main/resources/db/migration). The backend applies migrations before startup. The old `migrations/V202612040001__baseline.sql` is preserved as a historical bootstrap artifact and is not run by this Compose stack. Do not copy or apply it to the Shopping Twin schema. The original scaffold history and team collaboration records are retained.
 
 Named volumes `baskettwin_database` and `baskettwin_uploads` persist across restarts. `docker compose down` preserves them. Existing databases from the earlier `hackathon` scaffold are separate; this stack does not migrate or overwrite those volumes.
+
+Unified catalog and per-store baskets: [operation/API guide](docs/CANONICAL_BASKETS.md), [architecture decision](docs/decisions/ADR-0004-canonical-store-baskets.md).
