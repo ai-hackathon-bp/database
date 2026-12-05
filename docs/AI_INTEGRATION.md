@@ -2,7 +2,7 @@
 
 Supported modes: `AI_PROVIDER=mock` for deterministic tests and `AI_PROVIDER=ollama` for local Qwen3-VL image transcription and bounded product matching. Use the README local-AI startup scripts. No cloud API key is needed. Unsupported providers fail startup.
 
-Every provider is a constructor-injected Java interface under `com.baskettwin.ai.contract`. Typed inputs and outputs are nested Java records in `ai.dto.AiModels`. Implementations use `@ConditionalOnProperty(name="app.ai-provider",havingValue="mock")`.
+Every provider is a constructor-injected Java interface under `com.baskettwin.ai.contract`. Typed inputs and outputs are nested Java records in `ai.dto.AiModels`. Mock implementations use `@ConditionalOnProperty(name="app.ai-provider",havingValue="mock")`.
 
 | Interface | Input | Output |
 | --- | --- | --- |
