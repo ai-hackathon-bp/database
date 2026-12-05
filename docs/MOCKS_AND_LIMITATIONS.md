@@ -2,7 +2,7 @@
 
 ## Explicitly mocked or synthetic
 
-- AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=ollama performs actual local text/vision extraction and personalized catalog matching; evidence ranking and basket recommendations are named deterministic rules.
+- AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=openrouter is the default live DeepSeek cloud mode for text/vision extraction and personalized matching. AI_PROVIDER=ollama retains optional local inference; evidence ranking and basket recommendations are named deterministic rules.
 - In mock mode, arbitrary images produce manual drafts. In local-AI mode, uploaded pixels are interpreted and always require review.
 - The explicit demo catalog has 108 synthetic products and 12 synthetic stores. LIVE_CATALOG=true excludes synthetic products/stores from new searches while preserving existing histories. Real price collection and mock/local image inference are independently configured.
 - Optional account demo users receive two seeded Coca-Cola receipts. Automatic guests have no fabricated history. Three bundled Pepsi fixtures remain explicit examples.

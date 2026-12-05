@@ -1,6 +1,6 @@
 # Live retail data and developer tools
 
-Verified against public source responses on 2026-12-05. These integrations import observations, not live shelf inventory. No receipt/customer data is sent to retailers. Model inference remains owned by the existing local AI integration.
+Verified against public source responses on 2026-12-05. These integrations import observations, not live shelf inventory. No receipt/customer data is sent to retailers. Model inference uses the configured backend AI provider.
 
 ## Start and daily operation
 
@@ -15,16 +15,16 @@ sh scripts/start-live-data.sh
 
 This enables real catalog/store selection, source refresh, and the administrator workbench at http://localhost:5173/dev. Sign in with the configured administrator at `/account`. Existing ordinary accounts are never promoted by startup. The `.env` file is ignored; keep it private.
 
-The live startup scripts now enable the pinned **local Ollama model by default** for both typed lists and images. No cloud API key is needed. First startup downloads the model once; weights remain in the model volume.
+The live startup scripts now enable the **DeepSeek cloud AI through OpenRouter by default** for both typed lists and images. Set `OPENROUTER_API_KEY` privately in `.env`; no model is downloaded. See [cloud AI](CLOUD_AI.md).
 
 ```sh
 # NVIDIA, where supported:
-sh scripts/start-live-data.sh -f ../ai-runtime/compose.nvidia.yaml
+sh scripts/start-live-data.sh --local -f ../ai-runtime/compose.nvidia.yaml
 # Deterministic test mode only:
 sh scripts/start-live-data.sh --mock
 ```
 
-Windows: `./scripts/start-live-data.ps1` (add `-Nvidia` where supported, or `-Mock` for tests). The old `-LocalAi` switch is accepted for compatibility.
+Windows: `./scripts/start-live-data.ps1` (add `-Nvidia` where supported, or `-Mock` for tests). `-LocalAi` explicitly selects the legacy local runtime.
 
 The backend automatically runs the enabled live sources at **06:15 Europe/Budapest every day**, including daylight-saving changes. `LIVE_SYNC_ON_STARTUP=true` also refreshes after starting the application, covering days the computer was off. The backend must be running; this is an application scheduler, not a cloud service. One parent refresh job runs at a time; seven sources run independently in parallel, each with a separate durable frontier and result. A failed source does not prevent the others from running. Interrupted parent jobs are marked explicitly after restart; incomplete source crawls resume their pending/failed pages. Startup skips a source already complete on the current Budapest date; daily or manual refresh starts a new generation. Last known observations survive failures and expire according to their validity.
 
@@ -107,4 +107,4 @@ cd ../frontend
 node scripts/verify-live-data.mjs
 ```
 
-This verifies administrator isolation, image paste transport on both upload screens, real catalog-only search, real store-only comparison, and source-backed complete basket arithmetic. It creates and deletes an isolated guest; it does not claim OCR accuracy. Run `node scripts/verify-personalized-ai.mjs` for real inference on `tej, 2L kóla, fél kg kenyér` with three disposable user contexts (Mizo/Pepsi Zero/sliced bread, Coca-Cola, and no preferences). This verifies quantities, real product IDs, user-specific defaults and explicitly labeled guesses. `verify-local-ai.mjs` remains the image inference test. Screenshots go to ignored `test-results/live-data/`.
+This verifies administrator isolation, image paste transport on both upload screens, real catalog-only search, real store-only comparison, and source-backed complete basket arithmetic. It creates and deletes an isolated guest; it does not claim OCR accuracy. Run `AI_PROVIDER=openrouter node scripts/verify-personalized-ai.mjs` for real inference on `tej, 2L kóla, fél kg kenyér` with three disposable user contexts (Mizo/Pepsi Zero/sliced bread, Coca-Cola, and no preferences). This verifies quantities, real product IDs, user-specific defaults and explicitly labeled guesses. `verify-local-ai.mjs` remains the image inference test. Screenshots go to ignored `test-results/live-data/`.

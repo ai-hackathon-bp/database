@@ -1,6 +1,8 @@
 # AI integration contracts
 
-Supported modes: `AI_PROVIDER=mock` for deterministic tests and `AI_PROVIDER=ollama` for local Qwen3-VL image transcription and bounded product matching. Use the README local-AI startup scripts. No cloud API key is needed. Unsupported providers fail startup.
+Default live mode is `AI_PROVIDER=openrouter`: DeepSeek V4.1 Flash handles typed/image extraction and personalized matching. See [cloud AI](CLOUD_AI.md) for private key setup, processing boundaries, error behavior and tests. Both real modes share validated prompts/output contracts through `ModelClient`. `CLOUD_AI_PERSONALIZED` / `CLOUD_AI_GUESS` and the `openrouter/` provider identify cloud results. Confirmed evidence scoring and financial arithmetic remain deterministic.
+
+Other supported modes: `AI_PROVIDER=mock` for deterministic tests and `AI_PROVIDER=ollama` for local Qwen3-VL image transcription and bounded product matching. Use the optional README local-AI scripts for Ollama; only local/mock modes need no cloud key. Unsupported providers fail startup.
 
 Every provider is a constructor-injected Java interface under `com.baskettwin.ai.contract`. Typed inputs and outputs are nested Java records in `ai.dto.AiModels`. Mock implementations use `@ConditionalOnProperty(name="app.ai-provider",havingValue="mock")`.
 

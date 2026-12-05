@@ -2,15 +2,19 @@
 
 **Your shopping list. Your preferences. The best basket near you.**
 
-A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; local Ollama vision reads shopping lists and receipts and suggests compatible catalog products. Pricing and confirmed-evidence ranking remain deterministic. No paid AI integration or API key is required.
+A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; server-side DeepSeek V4.1 Flash through OpenRouter reads shopping lists and receipts and suggests compatible catalog products. Pricing and confirmed-evidence ranking remain deterministic. Cloud mode requires a private server-side OpenRouter API key; users need no local AI runtime.
 
 ## Real shops, products and prices
 
-For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. The live scripts enable actual local AI for typed lists and images by default (`--mock` / `-Mock` is available for tests). Full catalog collection traverses every public page without the former product/page cutoff and resumes after interruptions. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
+For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. The live scripts enable DeepSeek cloud AI for typed lists and images by default (`--mock` / `-Mock` is available for tests). Full catalog collection traverses every public page without the former product/page cutoff and resumes after interruptions. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
 
 Shopping-list and receipt upload screens accept copied images with **Ctrl+V / ⌘V** or **Paste an image**, alongside file/camera input.
 
-## Start with local AI
+## Start with DeepSeek cloud AI
+
+Set `OPENROUTER_API_KEY` in the ignored database `.env`, then run `sh scripts/start-live-data.sh` or `./scripts/start-live-data.ps1`. See [cloud setup and processing boundaries](docs/CLOUD_AI.md). The key never belongs in the browser or Git.
+
+## Optional legacy local AI
 
 Clone `backend`, `frontend`, `database` and `ai-runtime` from https://github.com/ai-hackathon-bp as sibling directories. From `database`:
 

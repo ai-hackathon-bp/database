@@ -22,7 +22,7 @@ Product/brand/package preferences are currently represented by the same selected
 
 ## Local AI uses this user’s context
 
-In Ollama mode the model receives requested quantity/unit, compatible real catalog candidates and this user’s saved defaults/confirmed purchase counts. Retrieval filters hard constraints before top-K across the full catalog. The model selects a supplied product ID; it can retain the habitual brand/variant while adapting package size. A guess without personal evidence is labeled `LOCAL_AI_GUESS`; evidence-backed context is labeled `LOCAL_AI_PERSONALIZED`. It never invents receipt history or prices. Matching is committed only if list, preferences and dietary settings have not changed during inference.
+In OpenRouter or Ollama mode the model receives requested quantity/unit, compatible real catalog candidates and this user’s saved defaults/confirmed purchase counts. Retrieval filters hard constraints before top-K across the full catalog. The model selects a supplied product ID; it can retain the habitual brand/variant while adapting package size. A guess without personal evidence is labeled `CLOUD_AI_GUESS` (or `LOCAL_AI_GUESS` in local mode); evidence-backed context is labeled `CLOUD_AI_PERSONALIZED` (or `LOCAL_AI_PERSONALIZED` in local mode). It never invents receipt history or prices. Matching is committed only if list, preferences and dietary settings have not changed during inference.
 
 ## Deterministic demo scenario
 
