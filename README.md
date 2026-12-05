@@ -142,3 +142,5 @@ The authoritative schema is [the backend Flyway migration directory](https://git
 Named volumes `baskettwin_database` and `baskettwin_uploads` persist across restarts. `docker compose down` preserves them. Existing databases from the earlier `hackathon` scaffold are separate; this stack does not migrate or overwrite those volumes.
 
 Unified catalog and per-store baskets: [operation/API guide](docs/CANONICAL_BASKETS.md), [architecture decision](docs/decisions/ADR-0004-canonical-store-baskets.md).
+
+Windows V18 deployment and the six-item partial-basket investigation: [list-coverage-04 handoff](docs/handoffs/2026-12-05-list-coverage-04.md). Its local catalog is separate from the Linux deployment; remaining matching defects and physical-price coverage limits are documented explicitly.
