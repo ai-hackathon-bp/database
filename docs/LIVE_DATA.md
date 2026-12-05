@@ -53,18 +53,22 @@ For an external scheduler, set `LIVE_SYNC_CRON=-` to disable the built-in cron, 
 | LIVE_MAX_PRODUCTS | 400 | Legacy/sample diagnostics only; never limits a full catalog |
 | LIVE_MAX_STORES | 60 | Sample/legacy nearby-shop diagnostics; all national shops are catalogued |
 | LIVE_MAX_PAGES | 12 | Sample/legacy diagnostics only; never limits a full catalog |
+| LIVE_CRAWL_MAX_PAGES | 150 | Maximum pages per full execution |
+| LIVE_MAX_REQUESTS | 200 | All HTTP requests, including seeds, redirects and retries |
+| LIVE_MAX_RUNTIME_SECONDS | 600 | Deadline including cooldown and network waits |
+| LIVE_MAX_DEPTH / LIVE_MAX_NO_PROGRESS | 3 / 3 | Discovery depth and consecutive no-progress guard |
 | LIVE_LATITUDE / LIVE_LONGITUDE | 47.4979 / 19.0402 | Budapest center for GVH price coverage |
 | LIVE_RADIUS_KM | 5 | Regional price coverage radius, max 20 km |
 
 ### Exhaustive collection and evidence of completion
 
-Full refresh has **no page, product, first-page or radius cutoff**. GVH collects every leaf category with `offset` pagination and all national shops. GRoby uses every page of its public GraphQL catalog. Auchan uses the storefront's ordinary anonymous guest grant (no customer account or cookies), every public catalog API page, and product sitemap pages not covered by the API. Coop reads every sitemap URL and all category JSON pages; category results cover the corresponding product pages to avoid redundant fetching. Lidl and Penny traverse their published product sitemaps. SPAR's direct integration remains **document discovery only**.
+Full refresh uses a durable frontier across **bounded executions**, each limited to 150 pages, 200 requests, 600 seconds, discovery depth 3 and 3 consecutive no-progress pages by default. A partial run stays incomplete and resumes on a later manual/daily run. See [the execution contract](SHOPPING_TWIN.md). GVH collects every leaf category with `offset` pagination and all national shops. GRoby uses every page of its public GraphQL catalog. Auchan uses the storefront's ordinary anonymous guest grant (no customer account or cookies), every public catalog API page, and product sitemap pages not covered by the API. Coop reads every sitemap URL and all category JSON pages; category results cover the corresponding product pages to avoid redundant fetching. Lidl and Penny traverse their published product sitemaps. SPAR's direct integration remains **document discovery only**.
 
 The database stores each crawl generation, discovered URLs, page state, attempts, expected totals, source identities and errors. Fetches happen outside database transactions; products, newly discovered pages and successful page completion commit together. Restart retries interrupted/failed pages without throwing away completed work. No unseen products are deleted during partial runs.
 
 `COMPLETE` requires a drained frontier and no failed/pending pages. GVH and Coop reconcile **distinct IDs per category** against reported totals; GRoby and Auchan reconcile pagination counts and distinct catalog IDs. Repeated pages, empty early pages, changed schemas and GraphQL errors prevent completion. A changing source total resets the affected pagination stream and its seen-ID set for a consistent retry. Product HTTP 404/410 pages are counted separately as unavailable. Discovery counts can grow during a run. Completing the public feed does not assert access to unpublished inventory, restricted endpoints or every physical shelf.
 
-The `/dev` coverage table shows per-source status, products, discovered/completed/failed/unavailable pages. The first collection can take hours; subsequent generations still visit every published page, at one request per second per host, with source cooldowns and bounded retries. Request/response deadlines and 8 MB page / 32 MB sitemap limits prevent unbounded memory or hangs. A page exceeding a safety bound fails visibly; it is never counted complete. The authenticated refresh client defaults to a 24-hour wait budget; a client timeout does not cancel the backend.
+The `/dev` coverage table shows per-source status, products, discovered/completed/failed/unavailable pages. A whole frontier can require multiple bounded runs; subsequent generations revisit public pages, at one request per second per host, with source cooldowns and bounded retries. Request/response deadlines and 8 MB page / 32 MB sitemap limits prevent unbounded memory or hangs. A page exceeding a safety bound fails visibly; it is never counted complete. The authenticated refresh client defaults to a 24-hour wait budget; a client timeout does not cancel the backend.
 
 ## Verified source matrix
 

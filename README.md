@@ -1,18 +1,24 @@
-# BasketTwin
+# Shopping Twin
 
-**Your shopping list. Your preferences. The best basket near you.**
+**Your shopping list. Your preferences. Your best prices.**
 
-A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; server-side DeepSeek V4.1 Flash through OpenRouter reads shopping lists and receipts and suggests compatible catalog products. Pricing and confirmed-evidence ranking remain deterministic. Cloud mode requires a private server-side OpenRouter API key; users need no local AI runtime.
+A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; server-side DeepSeek V4.1 Flash through OpenRouter reads shopping lists and receipts and suggests compatible catalog products. Price arithmetic and evidence counts remain deterministic; a durable model worker validates semantic patterns from confirmed purchases. Cloud mode requires a private server-side OpenRouter API key; users need no local AI runtime.
 
 ## Real shops, products and prices
 
-For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. The live scripts enable DeepSeek cloud AI for typed lists and images by default (`--mock` / `-Mock` is available for tests). Full catalog collection traverses every public page without the former product/page cutoff and resumes after interruptions. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
+For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. The live scripts enable DeepSeek cloud AI for typed lists and images by default (`--mock` / `-Mock` is available for tests). A durable frontier traverses public catalog pages over bounded executions: at most 150 pages, 200 requests and 10 minutes per source by default, then resumes on the next refresh. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
 
 Shopping-list and receipt upload screens accept copied images with **Ctrl+V / ⌘V** or **Paste an image**, alongside file/camera input.
 
 ## Start with DeepSeek cloud AI
 
 Set `OPENROUTER_API_KEY` in the ignored database `.env`, then run `sh scripts/start-live-data.sh` or `./scripts/start-live-data.ps1`. See [cloud setup and processing boundaries](docs/CLOUD_AI.md). The key never belongs in the browser or Git.
+
+## Shopping Twin profile and verification
+
+The `/profile` page shows a lazy interactive WebGL avatar, actual priced favorites, purchase evidence, semantic associations and correction/reset/privacy controls. Shopping review now includes a priced-product step before the map. Read [the implementation contract](docs/SHOPPING_TWIN.md) and [the final handoff](docs/handoffs/2026-12-05-shopping-twin-02.md).
+
+Windows on this PC: `./scripts/start-live-data.ps1 -BackendPort 8081`. The frontend is http://localhost:5173. For the actual two-owner receipt/learning test, run `AI_PROVIDER=openrouter RESTART_BACKEND=1 node scripts/verify-shopping-twin.mjs` from frontend (PowerShell: set the two `$env:` variables separately). The script uses labelled synthetic receipt images, real provider calls and real catalog prices; its test owners are deleted afterward. Restart verification is optional and applies only to the local `baskettwin-backend-1` container.
 
 ## Optional legacy local AI
 
@@ -39,7 +45,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open [BasketTwin](http://localhost:5173). A private guest is created automatically without fabricated purchase history. The optional account demo entry seeds historical examples. The database and private upload directories use persistent Docker volumes.
+Open [Shopping Twin](http://localhost:5173). A private guest is created automatically without fabricated purchase history. The optional account demo entry seeds historical examples. The database and private upload directories use persistent Docker volumes.
 
 - Frontend: http://localhost:5173
 - Backend readiness: http://localhost:8080/actuator/health
@@ -131,6 +137,6 @@ OFF metadata and Open Prices observations are cached in separate provenance tabl
 
 The four Git repositories are cloned side by side. This `database` repository contains the full Compose stack, environment template, documentation, demo fixtures and persistence check. [Backend](https://github.com/ai-hackathon-bp/backend) and [frontend](https://github.com/ai-hackathon-bp/frontend) own their respective code and build workflows. This repository runs the cross-repository Playwright workflow against their `main` branches.
 
-The authoritative schema is [the backend Flyway migration directory](https://github.com/ai-hackathon-bp/backend/tree/main/src/main/resources/db/migration). The backend applies migrations before startup. The old `migrations/V202612040001__baseline.sql` is preserved as a historical bootstrap artifact and is not run by this Compose stack. Do not copy or apply it to the BasketTwin schema. The original scaffold history and team collaboration records are retained.
+The authoritative schema is [the backend Flyway migration directory](https://github.com/ai-hackathon-bp/backend/tree/main/src/main/resources/db/migration). The backend applies migrations before startup. The old `migrations/V202612040001__baseline.sql` is preserved as a historical bootstrap artifact and is not run by this Compose stack. Do not copy or apply it to the Shopping Twin schema. The original scaffold history and team collaboration records are retained.
 
 Named volumes `baskettwin_database` and `baskettwin_uploads` persist across restarts. `docker compose down` preserves them. Existing databases from the earlier `hackathon` scaffold are separate; this stack does not migrate or overwrite those volumes.

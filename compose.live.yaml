@@ -6,7 +6,7 @@ services:
       LIVE_CATALOG: ${LIVE_CATALOG:-true}
       DEV_TOOLS_ENABLED: ${DEV_TOOLS_ENABLED:-true}
       LIVE_SOURCE_IDS: ${LIVE_SOURCE_IDS:-gvh,lidl,penny,auchan,coop-online,groby,spar}
-      # Bounds apply to sample/legacy diagnostics, never to full catalog collection.
+      # Sample bounds below; all full runs also obey LIVE_CRAWL_MAX_PAGES, LIVE_MAX_REQUESTS and LIVE_MAX_RUNTIME_SECONDS from compose.yaml.
       LIVE_MAX_PRODUCTS: ${LIVE_MAX_PRODUCTS:-400}
       LIVE_MAX_STORES: ${LIVE_MAX_STORES:-60}
       LIVE_MAX_PAGES: ${LIVE_MAX_PAGES:-12}

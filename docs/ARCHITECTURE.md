@@ -1,6 +1,6 @@
 # Architecture
 
-BasketTwin is a modular monolith. Business calculations, ownership checks and durable learning live on the backend. The browser never supplies an authorization user ID and never computes authoritative prices.
+Shopping Twin is a modular monolith. Business calculations, ownership checks and durable learning live on the backend. The browser never supplies an authorization user ID and never computes authoritative prices.
 
 ```mermaid
 flowchart LR
@@ -10,7 +10,7 @@ flowchart LR
   API --> Receipts[Receipt review and confirmation]
   API --> Twin[Digital Twin service]
   Shopping --> Calc[BigDecimal basket calculator]
-  Shopping --> AI[Typed providers · local Ollama or explicit mock mode]
+  Shopping --> AI[Typed providers · OpenRouter DeepSeek / optional Ollama / explicit mock]
   Receipts --> AI
   Receipts --> Twin
   Twin --> AI
@@ -22,6 +22,8 @@ flowchart LR
   Sync --> Sources[Opt-in public source adapters]
   Browser --> Tiles[Configurable OSM-compatible tiles]
 ```
+
+The current V15 price eligibility, versioned semantic worker, matching cache, profile API and bounded crawl contract is documented in [SHOPPING_TWIN.md](SHOPPING_TWIN.md). Model calls for semantic learning occur after receipt commit; validated results are saved only if the owner Twin version still matches.
 
 ## Modules
 

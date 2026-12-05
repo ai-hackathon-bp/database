@@ -12,7 +12,7 @@ sh scripts/start-live-data.sh
 docker compose -f compose.yaml -f compose.live.yaml -f compose.cloud.yaml up -d --build --wait
 ```
 
-Windows: `./scripts/start-live-data.ps1`. The private key belongs to the backend server. End users do not install an AI runtime. Base `compose.yaml` remains an explicit mock/test deployment for CI; the cloud overlay selects the real provider and fails configuration if the key is missing. Legacy local inference is optional through `--local` / `-LocalAi`; `--mock` / `-Mock` is only for deterministic tests.
+Windows: `./scripts/start-live-data.ps1 -BackendPort 8081` on this workstation (8080 belongs to another project). The private key belongs to the backend server. End users do not install an AI runtime. Base `compose.yaml` remains an explicit mock/test deployment for CI; the cloud overlay selects the real provider and fails configuration if the key is missing. Legacy local inference is optional through `--local` / `-LocalAi`; `--mock` / `-Mock` is only for deterministic tests.
 
 ## Processing and privacy
 
@@ -26,7 +26,7 @@ The model has no tools and cannot update purchase evidence or prices. Backend va
 
 `matchingProvider` is `openrouter/deepseek/deepseek-v4.1-flash`; match types are `CLOUD_AI_PERSONALIZED` and `CLOUD_AI_GUESS`. Historical local provenance remains readable. No cloud error silently falls back to local AI or mock output. Manual correction and explicit catalog choices remain available.
 
-Four concurrent cloud requests maximum; overload/upstream rate limits return 429. Text calls have at most 55 seconds; image calls default to 90 seconds (configurable up to 180). Response bodies are limited to 128 KiB with a whole-request deadline. Strict JSON schemas and 1,500 text / 3,500 image output-token caps bound processing. No automatic billed retries. Credit/authentication/model outages return a sanitized 503.
+Four concurrent cloud requests maximum; overload/upstream rate limits return 429. Text calls have at most 55 seconds; image calls default to 90 seconds (configurable up to 180). Response bodies are limited to 128 KiB with a whole-request deadline. Strict JSON schemas and 1,500 text / 3,500 image output-token caps bound processing. At most two retries for transient network/429/5xx failures within the same total deadline; Retry-After is respected. Retries can incur provider charges. Credit/authentication/model outages return a sanitized 503.
 
 ## Verification
 

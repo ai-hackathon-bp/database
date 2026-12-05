@@ -1,3 +1,5 @@
+Latest 2026-12-05 (Windows): Shopping Twin implementation on codex/shopping-twin-02. Read [the current handoff](handoffs/2026-12-05-shopping-twin-02.md) and [task](tasks/2026-12-05-shopping-twin-02.md). V15 is applied/immutable; real cloud/live deployment at localhost:5173 and backend:8081. Final actual E2E/publication remains in progress. Older Linux catalog counts below are not this machine.
+
 # Database and integration context
 
 2026-12-05: this repository is the BasketTwin deployment/documentation entry point for the three sibling repositories. `compose.yaml` starts the completed app; backend Flyway owns the schema. Original bootstrap records and the unused historical baseline remain preserved. See [the publishing task](tasks/2026-12-05-baskettwin-publish.md) and README.
