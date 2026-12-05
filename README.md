@@ -4,6 +4,12 @@
 
 A Java 21 / Spring Boot modular monolith, React + TypeScript frontend, and MariaDB application for the AI Builders Hackathon. The receipt-to-preference feedback loop is persisted; local Ollama vision reads shopping lists and receipts and suggests compatible catalog products. Pricing and confirmed-evidence ranking remain deterministic. No paid AI integration or API key is required.
 
+## Real shops, products and prices
+
+For current public-source observations and the developer workbench, follow [Live retail data and daily refresh](docs/LIVE_DATA.md). From this repository run `sh scripts/start-live-data.sh` (Windows: `./scripts/start-live-data.ps1`), then sign in as the configured administrator at `/account` and open `/dev`. Add `-f compose.ai.yaml` to the shell command to retain local AI inference. The live overlay refreshes at 06:15 Europe/Budapest daily while the backend runs and refreshes on startup. It keeps existing data and volumes.
+
+Shopping-list and receipt upload screens accept copied images with **Ctrl+V / ⌘V** or **Paste an image**, alongside file/camera input.
+
 ## Start with local AI
 
 Clone `backend`, `frontend`, `database` and `ai-runtime` from https://github.com/ai-hackathon-bp as sibling directories. From `database`:

@@ -1,3 +1,5 @@
+> Current 2026-12-05 live-data-01: GVH real shops/catalog/exact prices, six official-retailer collectors, daily refresh scripts/schedule, administrator workbench and clipboard upload are implemented. Backend **70 tests**, frontend **13 tests**, production builds and live browser smoke passed. See [LIVE_DATA.md](LIVE_DATA.md) and [the handoff](handoffs/2026-12-05-live-data-01.md) for verified scope, bounds, counts and remaining provider access limits. The older checklist below is historical; its live-feed and AI blockers have been superseded.
+
 > 2026-12-05 update: local-ai-01 adds actual local Ollama vision and constrained catalog matching, guest-first mobile UX, and a fourth ai-runtime repository. See the latest local-ai-01 handoff for verification and commits. The original implementation checklist below describes the earlier mock baseline.
 
 # Implementation status

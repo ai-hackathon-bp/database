@@ -1,0 +1,16 @@
+# Add to the normal or local-AI stack: -f compose.yaml -f compose.live.yaml
+services:
+  backend:
+    environment:
+      LIVE_SOURCES_ENABLED: ${LIVE_SOURCES_ENABLED:-true}
+      LIVE_CATALOG: ${LIVE_CATALOG:-true}
+      DEV_TOOLS_ENABLED: ${DEV_TOOLS_ENABLED:-true}
+      LIVE_SOURCE_IDS: ${LIVE_SOURCE_IDS:-gvh,lidl,penny,auchan,coop-online,groby,spar}
+      LIVE_MAX_PRODUCTS: ${LIVE_MAX_PRODUCTS:-400}
+      LIVE_MAX_STORES: ${LIVE_MAX_STORES:-60}
+      LIVE_MAX_PAGES: ${LIVE_MAX_PAGES:-12}
+      LIVE_LATITUDE: ${LIVE_LATITUDE:-47.4979}
+      LIVE_LONGITUDE: ${LIVE_LONGITUDE:-19.0402}
+      LIVE_RADIUS_KM: ${LIVE_RADIUS_KM:-5}
+      LIVE_SYNC_CRON: ${LIVE_SYNC_CRON:-0 15 6 * * *}
+      LIVE_SYNC_ON_STARTUP: ${LIVE_SYNC_ON_STARTUP:-true}

@@ -1,3 +1,7 @@
+# Current live-source implementation
+
+The verified 2026-12-05 implementation, source matrix, access results, price-scope rules and daily scripts are documented in [LIVE_DATA.md](LIVE_DATA.md). That document supersedes the earlier GVH/retailer-disabled status below. Open Food Facts/Open Prices licensing boundaries remain unchanged.
+
 # Data sources and verified integration boundaries
 
 Research checked 4–5 December 2026. A reachable public website is not evidence that automated collection or redistribution is authorized. No private endpoints, authentication bypasses, anti-bot circumvention or undocumented scraping are implemented.

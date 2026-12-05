@@ -4,7 +4,7 @@
 
 - AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=ollama performs actual local vision extraction and ambiguous catalog matching; evidence ranking and basket recommendations are named deterministic rules.
 - In mock mode, arbitrary images produce manual drafts. In local-AI mode, uploaded pixels are interpreted and always require review.
-- 108 demo products, 12 demo stores, all demo prices, one conditional-price example, and the missing-stock scenario.
+- The explicit demo catalog has 108 synthetic products and 12 synthetic stores. LIVE_CATALOG=true excludes synthetic products/stores from new searches while preserving existing histories. Real price collection and mock/local image inference are independently configured.
 - Optional account demo users receive two seeded Coca-Cola receipts. Automatic guests have no fabricated history. Three bundled Pepsi fixtures remain explicit examples.
 - Explicit fixture buttons produce synthetic data. Uploaded fixture images also use actual inference in Ollama mode.
 
@@ -14,7 +14,7 @@ Authenticated owner-scoped data, private files, list correction, product candida
 
 ## Boundaries
 
-- No verified live Hungarian retail price feed. GVH, retailer, Cashmap and aggregator integrations stay disabled; CSV/JSON import is the working alternative.
+- The live overlay enables verified GVH exact-shop observations, official Lidl/Penny promotions, Auchan/Coop/GRoby online listings and SPAR leaflet links. Collection is bounded by region/pages/records. Cashmap and blocked direct retailer feeds remain disabled; authorized CSV/JSON import is available. See LIVE_DATA.md.
 - OFF metadata and Open Prices observations are isolated, cached provenance, not automatically merged current offers. Human mapping and licensing review are needed before promoting external records into a mixed catalog.
 - No guaranteed stock, driving/walking route or multistore optimization. Distances are Haversine straight lines.
 - No loyalty membership profile; all conditional offers are conservatively excluded. Explicit product choices affect all stores in a comparison so quantities/products remain comparable.
@@ -28,4 +28,4 @@ Authenticated owner-scoped data, private files, list correction, product candida
 - Pagination is fixed-size, page-based; frontend history shows the latest 50 rows and does not yet provide a paging UI.
 - Java REST read projections are maps; typed write DTOs, typed AI contracts and documented frontend types are provided. Full generated OpenAPI response types are deferred.
 - No password-reset/email verification or persistent web push; the demo and in-app reminders do not need third-party identity or delivery services.
-- No real AI-native judging claim is made. Replace providers only after privacy/consent and integration-specific tests are designed.
+- Actual local Ollama integration has separate validation documented in AI_INTEGRATION.md; this live-data change verifies clipboard transport and real-price provenance, not model accuracy.

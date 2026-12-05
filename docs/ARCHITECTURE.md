@@ -116,3 +116,7 @@ One application replica is the intended deployment. In-process per-source locks 
 
 ## Local AI deployment
 Fourth sibling repository ai-runtime pins Ollama and Qwen3-VL. Its private service receives owner-authorized image bytes through the Java provider, with JSON schemas and server validation. Model initialization and warmup complete before backend startup. Explicit choices, dietary constraints, purchase evidence and all financial calculations remain deterministic. See AI_INTEGRATION.md and decisions/ADR-0002-local-ai-runtime.md. V6 records list extraction provenance; V4/V5 introduce guest recovery, search preferences and session estimates.
+
+## Live public retail data
+
+V7 adds variable-weight product semantics, scoped retailer listings, discovered leaflet links and durable refresh jobs. GVH imports bounded real catalog/store mappings and exact shop quotes through the existing observation/current-offer model. Webshop/leaflet listings are stored separately and excluded from physical arithmetic. A single background worker coordinates manual and daily refreshes; per-source locks and failed runs retain honest partial status. Admin/CSRF protection gates the developer API. See LIVE_DATA.md.

@@ -54,3 +54,7 @@ Frontend response types are hand-maintained in `frontend/src/types/index.ts`; au
 ## Mobile and local AI additions (2026-12-05)
 POST /auth/guest creates/restores an owner-scoped guest; optional registration upgrades it. GET/PUT /shopping-lists/{id}/preferences persists location/chains/ranking. GET /shopping-lists/{id}/comparison returns the latest owned comparison. GET /shopping-sessions lists owned sessions; estimatedTotal is a snapshot.
 GET /auth/config reports aiProvider=mock or ollama. Uploaded scans invoke local inference in Ollama mode; explicit fixture requests remain synthetic. Shopping-list GET responses retain extraction.provider, extraction.mocked and extraction.warning after refresh. AI busy/unavailable/invalid/currency responses are 429/503/502/422 with existing safe error shape. Receipt human review/confirmation and owner checks are unchanged.
+
+## Administrator developer tools
+
+When DEV_TOOLS_ENABLED=true, ADMIN sessions can GET `/api/v1/admin/dev/state` (jobs, runs, bounds, counts, schedule), GET `/samples?source=gvh`, GET `/documents`, and POST `/refresh?source=all&sample=true`. Refresh returns HTTP 202 and a durable job ID immediately; poll state. POST requires CSRF. Unsupported/disabled sources return 400, an active job returns 409. The developer page is `/dev`; ordinary users cannot access the API. `/auth/config` adds `catalogMode` and `devTools`.
