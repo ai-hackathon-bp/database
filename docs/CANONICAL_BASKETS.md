@@ -1,6 +1,16 @@
 # Unified catalog and store baskets
 
-Use the existing four sibling repositories and the normal cloud/live startup scripts. Flyway applies V16–V18 on backend startup; preserve database and upload volumes. The server-side OpenRouter key remains in ignored `database/.env`, never the frontend.
+Use the existing four sibling repositories and the normal cloud/live startup scripts. Flyway applies migrations through V19 on backend startup; preserve database and upload volumes. The server-side OpenRouter key remains in ignored `database/.env`, never the frontend.
+
+## Everyday recommendations and planning coverage
+
+V19 recognizes compound hard-cheese names, cold cuts and szaloncukor. A broad request receives a relevant default product; alternatives and matching preferences are optional. Explicit product type/flavor and dietary requirements still apply. The extra intention-specific retrieval evaluates up to 160 name-ranked category rows and contributes at most 96 compatible candidates before the existing basket bounds. Semantic pairs are interleaved by item so the first shopping intention cannot consume every slot.
+
+The live overlay enables `PLANNING_ESTIMATES_ENABLED=true`. When physical/history quotes are missing, eligible prices for the exact canonical product supply a retailer-deduplicated median with a conservative chain adjustment. This is an explicitly marked planning estimate, even when the shop's assortment is unconfirmed. It never writes observed prices or stock. Disable the flag to require the previous strict evidence rules. See [ADR-0005](decisions/ADR-0005-planning-recommendations.md) for the calculation and limitations.
+
+Comparison lines add `planningEstimate`, `assortmentUnconfirmed`, `depositUnconfirmed`, `referenceOfferKeys` and `chainPriceFactor`. Basket summaries add `planningEstimateItems`, `assortmentUnconfirmedItems` and `depositUnconfirmed`. A `~` total remains `ESTIMATED_COMPLETE`, not verified; unconfirmed fees may be added at checkout. `evidenceIds` is reserved for physical observation IDs; retailer price references have their own field. GET remains local. Fresh reliable absence, explicit constraints and private-label ownership still block incompatible suggestions.
+
+Run `node scripts/verify-recommendations.mjs` from frontend against the live stack to check the original six-item list, provenance, default suggestions and desktop/mobile UI. It uses and deletes its own guest, never injects prices, and writes reports to ignored `test-results/recommendations`.
 
 ## Maintenance
 

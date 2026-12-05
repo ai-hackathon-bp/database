@@ -69,3 +69,7 @@ Products add `catalogActive` (inactive source records are retained for existing 
 Comparison creation and recalculation may return `quoteWarnings` when exact-shop refresh fails or exceeds its 20-second budget; valid cached observations remain eligible. Reading an existing comparison performs no retailer network calls. V10 orders overlapping snapshots, including empty responses, by their fetch-start time to prevent stale withdrawal/restoration.
 
 OpenRouter mode uses `aiProvider=openrouter` in `/auth/config` and `matchingProvider=openrouter/deepseek/deepseek-v4.1-flash`. No API response contains the server key. See CLOUD_AI.md for processing and error contracts.
+
+## Planning recommendations (recommend-06)
+
+Comparison lines optionally add `planningEstimate`, `assortmentUnconfirmed`, `depositUnconfirmed`, `referenceOfferKeys` and `chainPriceFactor`. A planning line is `priceStatus=ESTIMATED`, `estimateMethod=PLANNING_MARKET_MEDIAN`; physical `evidenceIds` remains empty and an unconfirmed assortment has no `listingEvidenceId`. Its range/score are heuristic, not verified prices or stock. Basket summaries add `planningEstimateItems`, `assortmentUnconfirmedItems` and `depositUnconfirmed`. Known deposits are included; unknown fees may be additional. Existing `ESTIMATED_COMPLETE`, verified-only savings and owner checks remain. No endpoint or mandatory client input is added. See CANONICAL_BASKETS.md and ADR-0005 for evidence ordering and calculation.

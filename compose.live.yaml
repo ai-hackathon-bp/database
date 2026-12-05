@@ -2,6 +2,7 @@
 services:
   backend:
     environment:
+      PLANNING_ESTIMATES_ENABLED: ${PLANNING_ESTIMATES_ENABLED:-true}
       LIVE_SOURCES_ENABLED: ${LIVE_SOURCES_ENABLED:-true}
       LIVE_CATALOG: ${LIVE_CATALOG:-true}
       DEV_TOOLS_ENABLED: ${DEV_TOOLS_ENABLED:-true}
