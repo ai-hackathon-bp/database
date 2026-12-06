@@ -56,6 +56,8 @@ The local defaults in `.env.example` are development placeholders. For deploymen
 
 ## Demonstrate the learning loop
 
+Portable Anna/Coca-Cola and Bence/Pepsi demo profiles are now included. With the live app running and Node.js 22+, run `node scripts/demo-profiles.mjs` from this repository. It creates/resumes two isolated accounts, processes labelled synthetic receipt images with the configured live AI, and verifies the personalized results. Local credentials and links are written under ignored `.tools/demo-profiles/`; no shared password or database dump is committed. See [setup and recovery](docs/DEMO_PROFILES.md).
+
 Use the [three-minute English pitch](docs/PITCH.md) and [operator script](docs/DEMO_SCRIPT.md). Supporting documents: [jury Q&A](docs/JURY_QA.md), [honest judging assessment](docs/JUDGING_ASSESSMENT.md), [mocks and limitations](docs/MOCKS_AND_LIMITATIONS.md).
 
 1. Prepare separate labelled demonstration accounts and synthetic receipt histories through the real review/confirmation flow. Normal guests start without fabricated history.
@@ -65,7 +67,7 @@ Use the [three-minute English pitch](docs/PITCH.md) and [operator script](docs/D
 5. Confirm a reviewed receipt and inspect saved evidence. Semantic learning is asynchronous. Forced substitutions are excluded from normal habit preference evidence; do not promise a favourite flip after three substitution receipts.
 6. Use **Account data** in profile charts. **Sample dataset**, named fixture buttons and mock-mode prices are illustrative and must be disclosed.
 
-Two dedicated Windows accounts and pending receipts are ready locally under ignored `.tools/pitch-09/`; their credentials, sessions and synthetic images are not distributed in Git. Other machines need their own demo preparation. Map tiles may require internet; list view is the fallback. Cloud AI still requires network even when the app is hosted locally. The earlier Demo A/B/C fixed savings example belongs only to synthetic fixtures, not the live presentation.
+The original Windows stage accounts remain under ignored `.tools/pitch-09/`. Other machines can now reproduce the same Coca-Cola/Pepsi histories using the portable setup above; only the labelled synthetic scenario/images are distributed, while each machine gets private credentials and local record IDs. Map tiles may require internet; list view is the fallback. Cloud AI still requires network even when the app is hosted locally. The earlier Demo A/B/C fixed savings example belongs only to synthetic fixtures, not the live presentation.
 
 ## Local development
 

@@ -2,6 +2,8 @@
 Task pitch-09, 6 December 2026. Spoken text: [PITCH.md](PITCH.md). Scope and evidence: [MOCKS_AND_LIMITATIONS.md](MOCKS_AND_LIMITATIONS.md). This replaces the old synthetic “Demo B saves 600 HUF” stage instructions.
 
 ## Ready local accounts
+For another machine, first run `node scripts/demo-profiles.mjs` from database and use the generated ACCESS.txt links. See [portable profiles](DEMO_PROFILES.md). The numeric IDs below belong only to the original Windows stage accounts; the portable setup creates its own accounts and does not precompute the three-item map comparison.
+
 Application: http://localhost:5173. Two registered demo accounts were prepared through actual APIs, cloud receipt extraction, review, confirmation and semantic learning. Names explicitly say DEMO and synthetic history. Credentials and browser sessions are private in `database/.tools/pitch-09/`; never commit, project or paste them.
 
 | Account | Confirmed starting evidence | Verified generic cola result | Saved lists | Pending receipt |
