@@ -1,31 +1,95 @@
-# Mocks and limitations
+# Technical truth and presentation boundaries
+Task pitch-09; local Windows verification on 6 December 2026. This document distinguishes current rehearsal evidence from earlier tests and implemented-but-not-demonstrated capabilities.
 
-## Explicitly mocked or synthetic
+## Version and runtime
+Current inspected/deployed application: frontend `40f7a816b95cff6d0abebde84239446d0672f167`; backend `ab3cd459463c102f19bcd98f11ea6744d98966b5`; database deployment baseline `73d8b642d7ca68ff9ac64fd11f1ff928d14b3d4e`; ai-runtime `b9eb10696adb1cb19369c1216678f06d21ef4099`. Flyway V19. Pitch-09 changes documentation and dedicated demo data, not application code.
 
-- AI_PROVIDER=mock selects deterministic test providers. AI_PROVIDER=openrouter is the default live DeepSeek cloud mode for text/vision extraction and personalized matching. AI_PROVIDER=ollama retains optional local inference; evidence ranking and basket recommendations are named deterministic rules.
-- In mock mode, arbitrary images produce manual drafts. In local-AI mode, uploaded pixels are interpreted and always require review.
-- The explicit demo catalog has 108 synthetic products and 12 synthetic stores. LIVE_CATALOG=true excludes synthetic products/stores from new searches while preserving existing histories. Real price collection and mock/local image inference are independently configured.
-- Optional account demo users receive two seeded Coca-Cola receipts. Automatic guests have no fabricated history. Three bundled Pepsi fixtures remain explicit examples.
-- Explicit fixture buttons produce synthetic data. Uploaded fixture images also use actual inference in Ollama mode.
+Local frontend http://localhost:5173, backend http://localhost:8081. Current AI provider: `openrouter/deepseek/deepseek-v4.1-flash`; optional local Ollama is stopped. Local web hosting is not fully local inference. Public shoppingt.win availability was not verified in this preparation.
 
-## Working application behavior
+## What is real, synthetic or illustrative
+| Part | Actual status | Safe claim |
+|---|---|---|
+| Typed-list/image interpretation | Actual cloud provider in current live mode; review is still required. | “The model interprets the input; the user reviews it.” |
+| Product suggestions | Catalog-bound candidate IDs, owner evidence/context, backend validation. | “History can change the suggested catalog product.” |
+| Anna/Bence histories | Three labelled synthetic receipts each, processed through real scan/review/confirmation/learning. | “These are demo histories; model calls and persistence are real.” |
+| Prepared receipt | Image already scanned and reviewed, not yet confirmed. | “Scanned earlier; confirmation is live now.” |
+| Store map and baskets | Actual local catalog/store records and current engine; selected rehearsal results all estimated-complete. | “Nearby planning baskets with estimates.” |
+| Profile Account data | Actual calculations from the selected account's records, which are synthetic in these demo accounts. | “These are this demo account's records.” |
+| Profile Sample dataset | Explicit illustrative chart mode. | Never describe it as users, traction or actual spending. |
+| Avatar/graph decoration | Visual representation; decorative graph elements are not additional learned facts. | “A view of the profile,” not proof of model quality. |
+| Named example/fixture buttons and mock mode | Deterministic/synthetic examples still available. | Disclose mock mode; not evidence of live inference. |
+| Payment/checkout/booking | Not implemented in the demonstrated loop. | Shopper decides and purchases outside the app. |
 
-Authenticated owner-scoped data, private files, list correction, product candidates, BigDecimal package calculations, deposits, complete/partial/red coverage, map/list selection, alternative recalculation, sessions and checklist, receipt review/reconciliation, deduplication, transactional purchase events, explainable structured preferences, preference reset/rejection, receipt/account deletion and the next personalized list all use application logic and MariaDB. Reloads and backend restarts do not discard learning.
+No real personal receipt or third-party account was used to seed these profiles. Synthetic store names explicitly say SYNTHETIC DEMO. Do not infer nutrition, health, personality or demographics from the demonstration.
 
-## Boundaries
+## AI versus deterministic application logic
+- Cloud AI: input extraction, semantic catalog choice, structured purchase patterns and bounded semantic substitution assistance.
+- Deterministic: canonical identity/eligibility gates, package arithmetic, totals/deposits, estimate arithmetic, evidence counts/recency, ownership and state transitions.
+- This is contextual personalization with persisted structured evidence, not demonstrated per-user foundation-model fine-tuning or autonomous purchasing.
+- Confirmation records evidence and increments the Twin version; semantic work runs in a durable background queue. “Saved receipt” is not “model finished”. The worker validates cited product/receipt IDs and version before applying output.
+- Ordinary learned habits exclude substitution/contextual-substitution events. Accepted alternatives can be represented without becoming usual intent. Review/reconciliation quality still matters.
+- Model-generated probabilities and evidence scores are not calibrated accuracy measures. Bounded outputs reduce fabrication risk, but wrong semantic matches remain possible.
+- Substitution refresh is capped at 2 calls of 24 pairs and has version-aware cached results; this is not a cap on extraction, item matching, learning or all calls in a journey.
 
-- The live overlay enables verified GVH exact-shop observations, official Lidl/Penny promotions, Auchan/Coop/GRoby online listings and SPAR leaflet links. Full public catalogs use uncapped pagination/sitemap traversal with durable progress and verified completion; physical quotes are fetched for selected products/shops. Cashmap and blocked direct retailer feeds remain disabled; authorized CSV/JSON import is available. See LIVE_DATA.md.
-- OFF metadata and Open Prices observations are isolated, cached provenance, not automatically merged current offers. Human mapping and licensing review are needed before promoting external records into a mixed catalog.
-- No guaranteed stock, driving/walking route or multistore optimization. Distances are Haversine straight lines.
-- No loyalty membership profile; all conditional offers are conservatively excluded. Explicit product choices affect all stores in a comparison so quantities/products remain comparable.
-- English interface; saved language preference and a text resource module prepare translation. Hungarian list content and grocery aliases are supported. Full Hungarian UI translation is outstanding.
-- JPG, PNG and WebP uploads only; no PDF input. Local vision uses bounded ImageIO decoding and re-encoding. Signature and MIME checks do not replace malware scanning or full image transcoding for a public production service.
-- Product inference is heuristic, catalog-bound, and not probabilistically calibrated. Separate learned brand/package controls, price-sensitivity inference, predicted frequency and store ranking are deferred.
-- Reconciliation allows manually confirmed equivalent-category choices; it does not automatically prove nutritional/formulation equivalence. Human confirmation is essential.
-- Guests recover via an HttpOnly token whose hash is stored in MariaDB (180 days); clearing cookies loses anonymous access. Optional registration preserves the same user and data. Account-demo users can register to retain access.
-- Upload/image retention defaults to 30 days; account deletion removes uploads. A process crash between file write and DB persistence can leave an orphan file; a future orphan sweeper would harden production storage.
-- Source synchronization uses one-replica locks and configurable default/per-source freshness thresholds. Rate limiting is process-local. Optional OFF/Open Prices metadata caches remain bounded; the live retailer/GVH catalog collectors traverse their complete public feeds.
-- Pagination is fixed-size, page-based; frontend history shows the latest 50 rows and does not yet provide a paging UI.
-- Java REST read projections are maps; typed write DTOs, typed AI contracts and documented frontend types are provided. Full generated OpenAPI response types are deferred.
-- No password-reset/email verification or persistent web push; the demo and in-app reminders do not need third-party identity or delivery services.
-- Actual local Ollama integration has separate validation documented in AI_INTEGRATION.md; the personalized-AI smoke checks actual inference on Hungarian text, isolated user defaults and no-history guesses. Model quality still requires human review.
+## Price provenance and estimates
+Implemented live source types are documented in the database repository's LIVE_DATA.md and source code:
+- GVH Árfigyelő provides physical shop/catalog observations and selected exact-shop quotes.
+- Official Lidl/Penny data provides scoped promotional observations; conditional offers are retained separately and excluded when eligibility is unknown.
+- Auchan Online, Coop Online and GRoby provide online listings. They do not prove a price or stock level at an arbitrary physical branch.
+- SPAR's direct adapter discovers leaflet links; it does not invent numeric prices from unread layouts. Physical quotes can separately come from GVH.
+- OFF/Open Prices metadata is separate provenance, not automatically a current retail offer. Blocked/restricted feeds are not bypassed.
+
+Source integrations are real code, not a guarantee every source is fresh today. Both prepared comparisons returned an exact-shop refresh warning. Their three-item baskets had **0 fully verified complete /168 estimated-complete** results each.
+
+Planning estimates use existing eligible unconditional references for the **same canonical product**, with one vote per retailer chain and a median. A chain factor is inferred from matched-product ratios, shrunk toward 1 and bounded 0.75–1.35; fewer than 3 matches uses 1. Amounts are rounded in HUF. Displayed 70–135% ranges and 0.3 confidence are heuristic indicators, **not trained regression accuracy or statistical confidence intervals**.
+
+Estimates are response-only planning values. They do not create source observations, assert stock, or manufacture assortment evidence. Recent negative evidence can block an item. Unknown/conflicting deposits remain flagged and are not silently treated as known zero.
+
+Current/historical/estimated labels must remain visible. Missing is not zero. Estimated complete means the list has planning values, not verified prices or shelf availability.
+
+Savings in the comparison code require a suitable verified complete baseline and matching selected product IDs; the baseline is the most expensive eligible verified complete basket in the comparison, not the user's habitual shop or a market average. Different products/packages, stale/online/estimated amounts and incomplete deposit treatment must not be casually called equivalent savings. No household average or realized saving has been measured.
+
+## Fresh verification and failures
+**Passed preparation:** both persistent owners have 3 confirmed synthetic receipts; actual OpenRouter semantic profiles; generic cola resolves to each owner's learned product with CLOUD_AI_PERSONALIZED. Three-item lists cola/tej/kenyér resolve, comparisons persist, pending receipts exist, profiles render with Account data.
+
+**Browser rehearsal:** a fresh typed list through review/products and comparison succeeded (list 80; product step 4.3s, comparison response another 5.3s). Both owners' personalized product badges were visible. Both pending receipt forms allowed confirmation after the review checkbox; neither receipt was actually confirmed in this UI rehearsal. API confirmation had already created the three receipt histories. A first automation attempt timed out because it checked a button before React rendered; fixing the test's wait allowed the flow to proceed, without an app change.
+
+Anna's learned product is regular Coca-Cola 0.33 L. Bence's final product is Pepsi Cola Zero 1.5 L. The user explicitly requested a Coca-Cola/Pepsi contrast. The first preparation accepted another cola variant from a broad category search; the private helper now validates the actual Pepsi brand. Only Bence's own synthetic receipts62–65 were removed and replaced with three Pepsi receipts and pending receipt 69. Anna and both login identities were preserved. Fresh browser-entered cola lists 85/86 returned the correct distinct products with CLOUD_AI_PERSONALIZED and COMPLETE semantic learning for both. This verifies a brand contrast, not price equivalence between the different packs.
+
+**Failed broader check:** `frontend/scripts/verify-shopping-twin.mjs` with cloud mode and no restart confirmed three synthetic Coca-Cola receipts and personalized generic cola, then stopped at unresolved explicit “Coca-Cola Zero”. Its disposable owner was cleaned up. The full script did not pass; do not reuse older success claims as today's result. No code change was made to hide or repair this during pitch preparation.
+
+**Financial evidence gap:** both current three-item comparisons had zero fully verified complete baskets. No valid same-product verified savings pair was found for this stage list. This is a missing price-data proof, even though planning results render.
+
+Earlier Windows start-08 production build/health/mobile/profile checks and prior Linux/backend/frontend test results remain historical evidence in their own handoffs. Pitch-09 does not claim a fresh full test suite, load test, restart test or human timed rehearsal.
+
+Private evidence: database/.tools/pitch-09/demo-report.json and preparation/rehearsal logs. Credentials, auth state and local receipt images remain ignored, outside Git.
+
+## Engineering and product limits
+- Product retrieval/variant constraints can leave a specific query unresolved. Suggested substitutes do not prove nutritional or formulation equivalence; explicit user constraints and review matter.
+- No guaranteed stock, driving route, multistore route optimization or purchase execution. Map distance is straight-line.
+- Crawling is resumable **and bounded**, not unlimited: default 150 pages/200 requests/600 seconds per source execution, plus depth/no-progress and response-size limits. A complete feed traversal is not complete national shelf coverage.
+- Price coverage and reference density differ between this Windows database and the Linux deployment. Do not mix their counts.
+- Current UI is English; Hungarian grocery input is supported. Broad-language or market quality is not established by this demo.
+- Uploads support image formats, not a demonstrated PDF receipt flow. Cloud image processing requires network and review.
+- Owner scoping, CSRF, private upload access and deletion controls exist; cloud processors still receive relevant input/context. No compliance certification, security audit or production readiness claim is made.
+- Current deployment is for a demo workload. In-process rate limits, job/worker capacity and operational storage need further production review; no scale benchmark exists.
+- Optional local inference has a separate earlier integration history. Do not claim today's live calls ran on local GPUs.
+- Account/reset/history controls can erase the prepared proof. Use only dedicated demo profiles and do not reset them before presentation.
+
+## Implementation evidence map
+Paths are relative to sibling repositories; inspect the pinned commits above:
+| Behavior | Source |
+|---|---|
+| Confirmed evidence, recency, substitution exclusion | backend/src/main/java/com/baskettwin/digitaltwin/TwinService.java |
+| Evidence scoring | backend/src/main/java/com/baskettwin/ai/rules/LocalRulesConfiguration.java |
+| Durable semantic learning | backend/src/main/java/com/baskettwin/ai/ollama/SemanticTwinLearning.java |
+| Catalog-bounded inference | backend/src/main/java/com/baskettwin/ai/ollama/OllamaProductMatching.java |
+| Intent gates and retrieval | backend/src/main/java/com/baskettwin/product/ProductIntent.java; IntentProductSearch.java |
+| Per-store baskets and compatible alternatives | backend/src/main/java/com/baskettwin/shopping/StoreBaskets.java; SubstitutionRules.java |
+| Bounded semantic pair assistance | backend/src/main/java/com/baskettwin/ai/ollama/SubstitutionSemantics.java |
+| Verified baseline and savings eligibility | backend/src/main/java/com/baskettwin/shopping/ComparisonService.java |
+| Response-only planning prices | backend/src/main/java/com/baskettwin/pricing/PlanningPriceModel.java |
+| Actual/sample profile separation | frontend/src/features/digital-twin/Profile.tsx |
+| Review/confirmation UI | frontend/src/features/receipts/ReceiptReview.tsx |
+
+Further reading in the database repo: docs/CLOUD_AI.md, docs/LIVE_DATA.md, docs/SHOPPING_TWIN.md, docs/CANONICAL_BASKETS.md and docs/decisions/ADR-0005-planning-recommendations.md.

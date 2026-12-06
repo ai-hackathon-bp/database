@@ -56,16 +56,16 @@ The local defaults in `.env.example` are development placeholders. For deploymen
 
 ## Demonstrate the learning loop
 
-1. Explore the demo, save onboarding settings, and choose **Scan your shopping list**.
-2. Upload `docs/fixtures/shopping-list.png`, or choose **Use demo shopping list**. Review all four intentions.
-3. Confirm the products. Cola initially resolves to Coca-Cola Original 1.5 L.
-4. Compare the Budapest area. Demo B is **3,690 HUF**, Demo C **3,990 HUF**, Demo A **4,290 HUF**. Savings versus A are **600 HUF**.
-5. Demo D has a **1,990 HUF known subtotal** and remains below complete baskets. Demo E explicitly simulates a missing item.
-6. Choose B, start shopping and upload `pepsi-1.png`. Confirm the substitution. Add and confirm `pepsi-2.png` and `pepsi-3.png`.
-7. Inspect the Digital Twin and its receipt evidence. A new cola list now prefers Pepsi Max. One Pepsi receipt alone does not displace two Coca-Cola observations.
-8. Re-uploading the same fixture or confirming the same receipt twice never adds evidence twice.
+Use the [three-minute English pitch](docs/PITCH.md) and [operator script](docs/DEMO_SCRIPT.md). Supporting documents: [jury Q&A](docs/JURY_QA.md), [honest judging assessment](docs/JUDGING_ASSESSMENT.md), [mocks and limitations](docs/MOCKS_AND_LIMITATIONS.md).
 
-See [the demo script](docs/DEMO_SCRIPT.md) for a presenter walkthrough. Every demo price, location, stock status and seeded receipt is synthetic. Map tiles come from OpenStreetMap when available; the result list works when tiles fail.
+1. Prepare separate labelled demonstration accounts and synthetic receipt histories through the real review/confirmation flow. Normal guests start without fabricated history.
+2. Enter a simple list such as `cola, tej, kenyér`, review the items and show history-backed product suggestions.
+3. Compare nearby store baskets and keep current/estimated price labels visible. The 6 December Windows rehearsal produced 168 estimated-complete baskets and zero fully verified complete baskets for this list; this is planning, not verified savings.
+4. Show the same generic cola input in a second account with different purchase evidence. Use the actual returned product names, not an assumed Coca-Cola/Pepsi contrast.
+5. Confirm a reviewed receipt and inspect saved evidence. Semantic learning is asynchronous. Forced substitutions are excluded from normal habit preference evidence; do not promise a favourite flip after three substitution receipts.
+6. Use **Account data** in profile charts. **Sample dataset**, named fixture buttons and mock-mode prices are illustrative and must be disclosed.
+
+Two dedicated Windows accounts and pending receipts are ready locally under ignored `.tools/pitch-09/`; their credentials, sessions and synthetic images are not distributed in Git. Other machines need their own demo preparation. Map tiles may require internet; list view is the fallback. Cloud AI still requires network even when the app is hosted locally. The earlier Demo A/B/C fixed savings example belongs only to synthetic fixtures, not the live presentation.
 
 ## Local development
 
