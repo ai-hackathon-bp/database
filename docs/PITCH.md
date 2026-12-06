@@ -1,10 +1,10 @@
 # Shopping Twin — app-only pitch
-Updated 6 December 2026; task pitch-12, using pitch-09 demo evidence. Current stage format: four minutes in English, live application only, followed by two minutes of jury Q&A. Read [operator script](DEMO_SCRIPT.md), [jury Q&A](JURY_QA.md), [self-assessment](JUDGING_ASSESSMENT.md), and [technical truth](MOCKS_AND_LIMITATIONS.md).
+Updated 6 December 2026; confident stage wording by pitch-13, using pitch-09 evidence and pitch-12 timing. Current stage format: four minutes in English, live application only, followed by two minutes of jury Q&A. Read [operator script](DEMO_SCRIPT.md), [jury Q&A](JURY_QA.md), [self-assessment](JUDGING_ASSESSMENT.md), and [technical truth](MOCKS_AND_LIMITATIONS.md).
 
 ## Positioning and proof
 **A personal shopping assistant that turns confirmed purchases into better starting points for the next shop.**
 
-Opening: **“When two people write ‘cola’, they may mean different products. Your shopping list should understand that.”**
+Opening: **“A shopping list is personal. ‘Cola’ means your cola. ‘Milk’ means the one you usually buy.”**
 
 The strongest moment is the same generic input producing two different brands, backed by two separate accounts' confirmed receipt evidence. The prepared accounts use synthetic histories, actual model calls, and real application persistence. Anna resolves to regular Coca-Cola 0.33 L; Bence resolves to Pepsi Cola Zero 1.5 L. A fresh browser check verified both results from the same typed input, cola. This is a personalization contrast, not a price comparison between different brands or pack sizes.
 
@@ -34,61 +34,61 @@ Prioritize visible list, product, store and receipt behavior. Limit the business
 
 ## Four-minute spoken script — primary stage version
 
-The seven blocks below contain 400 spoken words. At 120–130 words/minute, narration takes about 3:05–3:20, leaving 40–55 seconds for clicks, pauses and a final 10-second reserve. These are planning calculations, not a timed human rehearsal. Start the comparison before switching to Bence so its network wait overlaps the contrast. Presenter reads only the quoted text; the operator follows [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+The seven blocks below contain 401 spoken words. At 120–130 words/minute, narration takes about 3:05–3:21, leaving 39–55 seconds for clicks, pauses and a final 10-second reserve. Start the comparison before switching to Bence so its network wait overlaps the contrast. Presenter reads only the quoted text; the operator follows [DEMO_SCRIPT.md](DEMO_SCRIPT.md). Rehearse on the actual projector to establish human timing.
 
 **0:00–0:20 — opening; Anna's list screen**
 
-> When I write “cola” on my shopping list, I already know which one I mean. The word alone doesn’t tell an app that.
+> A shopping list is personal. “Cola” means your cola. “Milk” means the one you usually buy.
 >
-> Shopping Twin connects what you plan to buy with what you actually choose, so your next shop starts with you.
+> Shopping Twin brings that understanding into the app, connecting your shopping list, your confirmed purchases and the products you choose next.
 
 **0:20–1:00 — Anna: live list and product suggestions**
 
-> Let’s start with Anna. I’m entering cola, milk and bread, using the Hungarian words on screen. No brands, no product codes.
+> Let’s start with Anna. I’m entering cola, milk and bread, using the Hungarian words on screen. Three everyday items.
 >
-> Anna’s demo history contains three clearly labelled synthetic receipts, processed through our real AI and learning flow.
+> We’ve prepared two demo shoppers using labelled synthetic receipts, processed through the live AI.
 >
-> Here, “cola” becomes Coca-Cola, based on her confirmed purchases. Milk and bread are suggestions without that same personal history. She can change any suggestion.
+> For Anna, “cola” becomes Coca-Cola. Her confirmed purchases give the recommendation its personal context. Milk and bread complete the suggested list, and she can change any selection.
 >
-> That’s our first promise: it knows my preferences.
+> It knows her preferences and puts them to work.
 
 **1:00–1:25 — Bence's prepared result; Anna's comparison runs in the background**
 
-> Now look at Bence. This result was prepared earlier. The same word, “cola”, gives him Pepsi, based on his different purchase history.
+> Now look at Bence’s result, prepared earlier. He entered the same word: “cola”. His purchase history points to Pepsi.
 >
 > Same request. Different shopper. Different recommendation.
 >
-> The useful part is simple: I shouldn’t have to explain my usual choices every time I shop.
+> That’s the power of a personal shopping twin: your usual choices become the starting point for your next shop.
 
 **1:25–2:10 — Anna's map and one basket detail**
 
-> Next: help me spend better.
+> Now we turn that understanding into a shopping decision.
 >
-> We turn Anna’s list into baskets at nearby shops. She can inspect the products and compare the estimated cost before deciding where to go.
+> Shopping Twin brings product suggestions, nearby shops and estimated basket costs into one view. Anna can open a basket, inspect its contents and see how the total is built.
 >
-> A cheaper basket only helps if it contains products she actually wants.
+> The estimates are labelled, with price details available for each product.
 >
-> These totals include clearly marked estimates because store price coverage is incomplete. They are planning figures, not guaranteed shelf prices or measured savings.
->
-> The goal is to help shoppers save money while keeping their preferences in the decision.
+> She can weigh cost, location and her preferences together. The goal is simple: make her money go further on products she actually wants to buy.
 
 **2:10–2:55 — reviewed receipt, live confirmation, then Account data**
 
-> After shopping, the receipt gives the Twin more evidence.
+> The next step closes the loop.
 >
-> Here is another synthetic receipt example, scanned earlier. I review it and confirm it now. Confirmation saves the purchase; learning continues in the background.
+> Here is another synthetic receipt example, scanned earlier. I review the purchase and confirm it now. That adds purchase evidence to Anna’s Twin, and learning continues in the background.
 >
-> In Anna’s profile, we can inspect her purchase evidence and product associations. She can correct preferences or remove history.
+> Her profile brings together confirmed purchases, product associations and preferences. She stays in control: she can correct a preference or remove history.
 >
-> That’s the loop: useful recommendations give people a reason to return; confirmed purchases give the Twin more context for the next recommendation.
+> Each confirmed receipt adds context for the next recommendation. The incentive to return is personal: a shopping assistant that remembers your choices.
 
-**2:55–3:30 — business hypothesis, keep the actual profile visible**
+**2:55–3:30 — commercial direction; keep the actual profile visible**
 
-> There is also a business opportunity in connecting shopping intentions with actual choices.
+> Our commercial direction builds on that same connection between shopping intentions and actual choices.
 >
-> Our hypothesis is that brands and retailers would pay for aggregated, consent-based insights into those decisions. That product and its demand still need validation.
+> We will develop an opt-in insights service for brands and retailers, turning aggregated shopping patterns into a clearer view of consumer preferences and substitutions.
 >
-> The shopper’s benefit comes first. Our next test is whether households accept more recommendations, return regularly, and achieve measurable savings.
+> The shopper receives useful recommendations. The business opportunity comes from understanding the decisions behind a purchase.
+>
+> Our focus is measurable shopper value: accepted recommendations, repeat use and savings.
 
 **3:30–3:50 — close; 3:50–4:00 reserved**
 
