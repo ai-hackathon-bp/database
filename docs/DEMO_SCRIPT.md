@@ -1,5 +1,5 @@
-# Three-minute live operator script
-Task pitch-09, 6 December 2026. Spoken text: [PITCH.md](PITCH.md). Scope and evidence: [MOCKS_AND_LIMITATIONS.md](MOCKS_AND_LIMITATIONS.md). This replaces the old synthetic “Demo B saves 600 HUF” stage instructions.
+# Four-minute live operator script + two-minute Q&A
+Task pitch-12, 6 December 2026; prepared-account evidence from pitch-09. Spoken text: [PITCH.md](PITCH.md). Scope and evidence: [MOCKS_AND_LIMITATIONS.md](MOCKS_AND_LIMITATIONS.md). This replaces the old synthetic “Demo B saves 600 HUF” stage instructions.
 
 ## Ready local accounts
 For another machine, first run `node scripts/demo-profiles.mjs` from database and use the generated ACCESS.txt links. See [portable profiles](DEMO_PROFILES.md). The numeric IDs below belong only to the original Windows stage accounts; the portable setup creates its own accounts and does not precompute the three-item map comparison.
@@ -23,19 +23,24 @@ These IDs are only the current Windows database. The source offer for Anna's pro
 - Avoid resets, deleting histories, ingestion refreshes, stack rebuilds and account switching during the presentation.
 
 ## Choreography and hard cutoffs
-One person narrates; one operates. The backup tabs are real persisted app results. Label their use honestly. The time windows include narration and waiting, not just clicking.
 
-| Time | Screen and action | Expected result / narration | Criterion made visible | Failure and honest fallback |
-|---|---|---|---|---|
-| 0:00–0:15 | Anna capture; **Type your list instead**; type `cola, tej, kenyér`; **Review my list**. | Three everyday intentions; speak opening. The interface is English; explain the Hungarian terms once. | UX, value | If extraction is still pending at 0:25: “This request is taking longer; I’ll use the list prepared earlier.” Open saved list 77. |
-| 0:15–0:45 | Review items; **Continue**; product suggestions. Point to cola and evidence badge. | Anna's learned cola, plus milk/bread suggestions. Say histories are synthetic and inference real. | AI, real vs fake | If fresh recommendation differs, do not assert the scripted product. Read it accurately and use saved result with disclosure. Do not silently edit the answer to fake personalization. |
-| 0:45–1:15 | **Find nearby prices** → preferences → **Find the best prices**; the store card's arrow button (**View basket at …**), then expand **Why this product & price?** on one estimated line. Use Budapest centre/radius 5 km (new lists default to 3 km; set the slider). | Store-specific planning baskets; highlight estimated price/assortment uncertainty and product lines. | Value, judgement, UX | Comparison took 20.5s for Anna during prep. At 1:05 without results use saved map 77, say it is an earlier comparison. If tiles fail use list; if details are slow point to a visible reliability label. No invented savings. |
-| 1:15–1:35 | Switch to isolated Bence window, saved cola product 83, then back. | Same input: Anna gets Coca-Cola, Bence gets Pepsi from different confirmed evidence. Say the second result was prepared earlier. | AI, originality | Check window identity before stage; if account mix-up occurs omit contrast instead of attributing wrong evidence. |
-| 1:35–2:10 | Anna receipt 61, already scanned/reviewed. Show label and product, check **I reviewed these purchases and reconciliation matches.**, click **Confirm receipt**. | Confirmation succeeds once and saves evidence. Explicitly say scan was earlier and this confirmation is live. | Real vs fake, AI, judgement | If conflict/already confirmed, display current saved receipt and say it was already confirmed; do not claim a new count change. If service fails, show prior confirmed evidence and disclose failure. |
-| 2:10–2:40 | Anna `/profile`; reload if needed; Account data; show count and product association. | Expected receipt count 3→4 only after successful first confirmation. Existing association remains valid; semantic job can still be pending. | AI, user control | Show queued/running honestly. Do not wait for or claim an instant brand flip. Show existing evidence if semantic refresh is slow. |
-| 2:40–3:00 | Stay on product/profile and close. | One sentence takeaway; stop by 3:00. | Value, clarity | Cut chart exploration and avatar interaction first. Never cut the synthetic/estimated disclosures. |
+One person narrates; one operates. English speech is in [PITCH.md](PITCH.md). Prepared app pages remain allowed fallbacks, disclosed when used. All times include narration and UI work. Use two isolated authenticated browser contexts; never log accounts in and out on stage.
 
-If unable to finish the central path live, state exactly which actions were live and which came from rehearsal. A saved-result fallback reduces the strength of the live proof; it does not turn a failed request into a pass.
+| Time | Screen and exact action | Proof / narration | Cutoff or fallback |
+|---|---|---|---|
+| 0:00–0:20 | Anna capture, already signed in; **Type your list instead**. | Opening: the word cola is ambiguous; connect intention and purchases. | Begin on the app, no desktop or slides. |
+| 0:20–1:00 | Type `cola, tej, kenyér`; **Review my list** → review → **Continue**. Show **Suggested for your list**. Near the end choose **Find nearby prices**, keep preset Budapest location, set radius 5 km if needed, then **Find the best prices**. | Anna's Coca-Cola and receipt evidence; disclose both synthetic histories and real AI. Milk/bread lack the same personal history. Start comparison before switching windows. | If no suggestions by 0:50, use saved Anna product list 77: “This request is taking longer; I’ll use the result prepared earlier.” Then use its saved map. Never edit a fresh wrong answer to fake success. |
+| 1:00–1:25 | Switch to isolated Bence window, saved cola product list 83. Point to Pepsi, then return to Anna. | Same generic cola input, different personal evidence. Say Bence's result was prepared earlier. Anna's fresh comparison can load meanwhile. | This is a personalization contrast, not an equivalent-pack price comparison. If identities/results are wrong, omit the contrast and describe the actual state. |
+| 1:25–2:10 | Anna fresh map **Good deals, nearby.** Select one store card's arrow (**View basket at …**); expand **Why this product & price?** on one estimated line. | The actual products, approximate total and estimate explanation; describe the savings goal without claiming measured savings. | If results are absent at 1:30, open saved map for list 77 and say “This is our earlier comparison.” If tiles fail, **List**. No unexplained waiting or scanning many stores. |
+| 2:10–2:55 | Anna receipt 61, already scanned/reviewed. Show SYNTHETIC label, check **I reviewed these purchases and reconciliation matches.**, click **Confirm receipt**. Open/reload `/profile`, select **Account data**; point to evidence/count and one association. | This is another example purchase, not a receipt for the three-item basket just created. Confirmation is live only if successful. Count is expected 3→4 on first confirmation; do not announce a change before observing it. Learning may remain queued. | If already confirmed, say so and show saved evidence. If confirmation fails, disclose it and show prior evidence. Do not retry repeatedly or expect a brand switch. Move on at 2:55. |
+| 2:55–3:30 | Stay on actual account profile; no sample dataset switch. | Explain the shopper incentive and the explicitly hypothetical, opt-in aggregated-insights business. | No claims of an implemented insights product, paying buyers, unique data, proven retention or Myner integration. |
+| 3:30–3:50 | Keep a clear product/profile view. Deliver the three takeaways and closing line. | Preferences → spending decisions → confirmed evidence. | End sentence by 3:50. |
+| 3:50–4:00 | Reserve for preceding delays or natural pauses; finish early when possible. | No new feature or speech. | Hard stop at 4:00; Q&A is separate. |
+
+If running 15 seconds late, cut chart exploration, skip the optional “A cheaper basket…” sentence and shorten business to: “Our business hypothesis is an opt-in, aggregated insights product for brands and retailers. We still need to validate demand and measurable shopper benefit.” Keep synthetic/history, prepared-result and estimated-price disclosures.
+
+Fallback language must describe what actually happened: a saved result is from rehearsal, a failed request is unavailable, an already-confirmed receipt is not a new confirmation. At no point present illustrative analytics or a mock response as fresh inference.
+
 
 ## Measurements from preparation
 Actual API calls, not whole human stage timings:
@@ -54,7 +59,7 @@ Actual API calls, not whole human stage timings:
 3. Confirm Anna's pending receipt is still REVIEW, profile count 3, preferred product correct; check Bence separately.
 4. Save Budapest location/radius before stage; do not wait for browser geolocation or type an address live.
 5. Preload map tiles, both results, pending receipt and profile. Pick one visible store detail. Read actual labels; never relabel estimates as live offers.
-6. Rehearse twice with a stopwatch. Aim to finish actions by 2:40. Automated API/UI checks are not a spoken three-minute rehearsal.
+6. Rehearse twice with a stopwatch. Finish receipt/profile actions by 2:55 and the closing by 3:50, with a 10-second reserve. Automated API/UI checks and word counts are not a spoken four-minute rehearsal. Rehearse a separate two-minute Q&A using JURY_QA.md.
 7. Keep the main stage path fixed. The six-item regression list, explicit Zero query, developer dashboard, source crawling and avatar customisation belong outside this slot.
 8. Respect code freeze. If something fails late, reduce the claim or use a disclosed saved result; do not rush a broad change.
 

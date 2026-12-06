@@ -1,5 +1,5 @@
 # Shopping Twin — app-only pitch
-Prepared 6 December 2026; task pitch-09. Stage format: approximately 180 seconds, English, live application only. Read [operator script](DEMO_SCRIPT.md), [jury Q&A](JURY_QA.md), [self-assessment](JUDGING_ASSESSMENT.md), and [technical truth](MOCKS_AND_LIMITATIONS.md).
+Updated 6 December 2026; task pitch-12, using pitch-09 demo evidence. Current stage format: four minutes in English, live application only, followed by two minutes of jury Q&A. Read [operator script](DEMO_SCRIPT.md), [jury Q&A](JURY_QA.md), [self-assessment](JUDGING_ASSESSMENT.md), and [technical truth](MOCKS_AND_LIMITATIONS.md).
 
 ## Positioning and proof
 **A personal shopping assistant that turns confirmed purchases into better starting points for the next shop.**
@@ -20,7 +20,7 @@ Three takeaways:
 3. Nearby basket planning exposes missing evidence and estimated prices instead of treating them as guaranteed offers.
 
 ## Why this audience
-The official event requires a working live product and disclosure of mocks; its published Sunday schedule lists code freeze at 12:00, demos at 13:00 and awards at 15:00. Respect organizer updates on site. The three-minute duration comes from the team's instruction. [Official event](https://hackathon.startuphungary.io/)
+The official event requires a working live product and disclosure of mocks; its published Sunday schedule lists code freeze at 12:00, demos at 13:00 and awards at 15:00. Respect organizer updates on site. The current four-minute presentation and two-minute Q&A duration comes from the team's latest instruction. [Official event](https://hackathon.startuphungary.io/)
 
 Myner publicly connects consumer panels with business intelligence, while its consumer app offers receipt scanning and rewards. The relevant connection is receipt-derived understanding that returns usefulness to the shopper. This is conceptual alignment, **not an integration, partnership or claim about Myner's private roadmap**. [Myner](https://myner.network/), [consumer app](https://mynerapp.com/)
 
@@ -30,10 +30,76 @@ Jury angles are preparation hypotheses based on public professional roles, not k
 - Gergely Hodicska: show actual behavior first; explain catalog validation and deterministic money calculations briefly.
 - László Czirják: distinguish plausible economic usefulness from measured savings and traction.
 
-Use roughly 70% of stage time on list, product and store decisions; the remainder proves receipt confirmation and ownership. No architecture tour, developer dashboard, market-size slide, registration flow, or long avatar interaction.
+Prioritize visible list, product, store and receipt behavior. Limit the business hypothesis to 35 seconds. No architecture tour, developer dashboard, market-size slide, registration flow, or long avatar interaction.
 
-## Three-minute spoken script
-Screen actions and hard cutoffs are in DEMO_SCRIPT.md. These spoken blocks total about 270 words; rehearse at a clear pace and leave time for the UI.
+## Four-minute spoken script — primary stage version
+
+The seven blocks below contain 400 spoken words. At 120–130 words/minute, narration takes about 3:05–3:20, leaving 40–55 seconds for clicks, pauses and a final 10-second reserve. These are planning calculations, not a timed human rehearsal. Start the comparison before switching to Bence so its network wait overlaps the contrast. Presenter reads only the quoted text; the operator follows [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+
+**0:00–0:20 — opening; Anna's list screen**
+
+> When I write “cola” on my shopping list, I already know which one I mean. The word alone doesn’t tell an app that.
+>
+> Shopping Twin connects what you plan to buy with what you actually choose, so your next shop starts with you.
+
+**0:20–1:00 — Anna: live list and product suggestions**
+
+> Let’s start with Anna. I’m entering cola, milk and bread, using the Hungarian words on screen. No brands, no product codes.
+>
+> Anna’s demo history contains three clearly labelled synthetic receipts, processed through our real AI and learning flow.
+>
+> Here, “cola” becomes Coca-Cola, based on her confirmed purchases. Milk and bread are suggestions without that same personal history. She can change any suggestion.
+>
+> That’s our first promise: it knows my preferences.
+
+**1:00–1:25 — Bence's prepared result; Anna's comparison runs in the background**
+
+> Now look at Bence. This result was prepared earlier. The same word, “cola”, gives him Pepsi, based on his different purchase history.
+>
+> Same request. Different shopper. Different recommendation.
+>
+> The useful part is simple: I shouldn’t have to explain my usual choices every time I shop.
+
+**1:25–2:10 — Anna's map and one basket detail**
+
+> Next: help me spend better.
+>
+> We turn Anna’s list into baskets at nearby shops. She can inspect the products and compare the estimated cost before deciding where to go.
+>
+> A cheaper basket only helps if it contains products she actually wants.
+>
+> These totals include clearly marked estimates because store price coverage is incomplete. They are planning figures, not guaranteed shelf prices or measured savings.
+>
+> The goal is to help shoppers save money while keeping their preferences in the decision.
+
+**2:10–2:55 — reviewed receipt, live confirmation, then Account data**
+
+> After shopping, the receipt gives the Twin more evidence.
+>
+> Here is another synthetic receipt example, scanned earlier. I review it and confirm it now. Confirmation saves the purchase; learning continues in the background.
+>
+> In Anna’s profile, we can inspect her purchase evidence and product associations. She can correct preferences or remove history.
+>
+> That’s the loop: useful recommendations give people a reason to return; confirmed purchases give the Twin more context for the next recommendation.
+
+**2:55–3:30 — business hypothesis, keep the actual profile visible**
+
+> There is also a business opportunity in connecting shopping intentions with actual choices.
+>
+> Our hypothesis is that brands and retailers would pay for aggregated, consent-based insights into those decisions. That product and its demand still need validation.
+>
+> The shopper’s benefit comes first. Our next test is whether households accept more recommendations, return regularly, and achieve measurable savings.
+
+**3:30–3:50 — close; 3:50–4:00 reserved**
+
+> It knows my preferences. It helps me spend better. It learns from what I confirm.
+>
+> Shopping Twin turns your last receipt into a better starting point for your next shop.
+>
+> Thank you.
+
+## Three-minute shortened version — only if the slot changes
+Historical shortened alternative, about 270 words; it is not the current stage schedule. The current operator script follows the four-minute version above.
 
 **0:00–0:15 — capture**
 “When two people write ‘cola’, they may mean different products. Your shopping list should understand that. Shopping Twin uses confirmed purchases to help turn an ordinary list into a personal shopping plan.”
@@ -70,7 +136,7 @@ Use only after an organizer shortens the slot or a clear runtime failure; it is 
 If a service failed, precede this with: “The live request is unavailable. These are saved results from our earlier rehearsal.” Do not imply that replayed results were generated live.
 
 ## Five-minute rehearsal / extended version
-Use only if explicitly granted more time. Keep the same three-minute core; the extra two minutes reveal evidence rather than add features.
+Independent five-minute rehearsal alternative, only if explicitly granted more time. The current stage slot remains four minutes plus two minutes Q&A.
 
 **0:00–0:40, capture and review:** “When two people write ‘cola’, they may mean different products. Shopping Twin starts with that everyday ambiguity. I enter cola, milk and bread, then review the interpreted items before asking for products. The user can correct the list instead of accepting an opaque answer.”
 

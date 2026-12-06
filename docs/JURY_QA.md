@@ -1,5 +1,36 @@
 # Jury Q&A — concise, evidence-based answers
-Task pitch-09. Professional roles are supported by public sources. Question selection is our strategic hypothesis, not private knowledge of the judges. For exact implementation and current failed checks see [technical truth](MOCKS_AND_LIMITATIONS.md).
+Updated by pitch-12; judge-specific evidence from pitch-09. Professional roles are supported by public sources. Question selection is our strategic hypothesis, not private knowledge of the judges. For exact implementation and current failed checks see [technical truth](MOCKS_AND_LIMITATIONS.md).
+
+## Two-minute stage Q&A — priority answer bank
+
+The jury controls the questions. Plan for about three answers of 20–25 seconds, with time for the questions themselves. The first four below cover the most likely risks; do not deliver them as a second prepared speech. Answer the question first, point to one app screen if useful, then stop. One person handles product/business; another handles technical follow-ups.
+
+**“How much money does it actually save?”**
+
+“We have not measured household savings yet. Today's totals include estimates. We would validate savings using comparable baskets and actual receipts, including travel costs. The working demonstration today is personalized product selection and transparent basket planning.”
+
+**“What does the AI actually do?”**
+
+“It reads lists and receipts, helps match requests to catalog products, and uses confirmed purchase context in later recommendations. Products are checked against the catalog; application code calculates totals. We store personal evidence rather than train a separate foundation model for each shopper.”
+
+**“Who pays, and why is this data valuable?”**
+
+“Our hypothesis is that brands and retailers would pay for aggregated, consent-based insights connecting shopping intentions with actual choices. There is no commercial insights product or revenue yet. We would validate buyer demand alongside repeat use and measurable shopper benefit.”
+
+**“Are you selling personal receipts? Where does the data go?”**
+
+“We have not implemented data monetization. Any future insights product would require a separate, explicit opt-in and suitable safeguards. Users can correct or delete their history. The current demo sends relevant inputs to OpenRouter for AI processing.”
+
+Short follow-ups if asked:
+
+- **“Why do users keep uploading?”** “The incentive we are testing is a more useful next shopping list, with fewer corrections. Repeat use and actual savings still need household validation.”
+- **“Does every receipt make it smarter?”** “Only reviewed, confirmed purchases contribute. More evidence can improve context, but we do not promise improvement from every receipt or an instant preference change.”
+- **“Why is this different?”** “Our focus is the full loop: a generic list, recommendations based on the shopper's evidence, store basket planning, then confirmed purchases feeding the next list. The Coca-Cola/Pepsi contrast makes that concrete.”
+- **“What about forced substitutions?”** “Recorded forced substitutions are excluded from normal habit evidence, so accepting an available alternative does not automatically make it your favourite.”
+- **“What is the next milestone?”** “A small consenting household pilot: measure accepted suggestions, correction effort, weekly return, verified price coverage and actual comparable-basket savings.”
+- **“Are these real customers?”** “No. The two histories are labelled synthetic examples. Actual cloud inference, purchase confirmation, persistence and personalization processed them.”
+
+The longer judge-specific bank below remains preparation material. Keep future business hypotheses distinct from implemented data sharing, anonymization, consent management, buyer agreements or revenue.
 
 ## Jared Schrieber — consumer intelligence and receipt evidence
 The event lists Jared as Myner's founder/CEO and InfoScout co-founder. Myner's public positioning includes consumer panels and intelligence. [Event](https://hackathon.startuphungary.io/), [Myner](https://myner.network/)
@@ -41,7 +72,7 @@ László is managing partner at Interactive Venture Partners, with investment ex
 
 1. **How much does an average user save?** We do not know yet. There is no measured average or realized-savings study. Today's baskets are planning estimates, so we cannot honestly attach a verified savings number.
 2. **What would count as financial value?** Comparable current baskets for the same quantities and products, including deposits, followed by actual receipt validation and travel cost. Separately measure time spent correcting and planning. Cheaper but different products are a trade-off, not automatically equivalent savings.
-3. **Who pays?** A consumer subscription is a hypothesis worth testing if measured benefit exceeds cost. Any referral model would require disclosure and must not secretly alter recommendations. Neither revenue model is implemented or validated.
+3. **Who pays?** The current pitch hypothesis is a future opt-in aggregated-insights product for brands and retailers. Demand, consent safeguards and consumer benefit still need validation; there is no such commercial product or revenue today. Consumer subscription is an alternative to test only if measured benefit exceeds cost. Recommendations must remain useful to the shopper.
 4. **What prevents copying?** There is no proven moat today. Potential differentiation is reliable, consented personal evidence and a useful recurring workflow, combined with trustworthy product identity and price coverage. A UI or generic LLM call is easy to copy.
 5. **What are the running costs?** Cloud inference and retail-data acquisition/maintenance are the main variables. We recorded individual timings, not production cost per active user. We need request, token, cache and source-maintenance measurements before a margin forecast.
 6. **How would you acquire users?** Start with a small consented household pilot, demonstrate trustworthy useful recommendations and measure return usage. There is no proven acquisition channel or customer-acquisition-cost claim yet.

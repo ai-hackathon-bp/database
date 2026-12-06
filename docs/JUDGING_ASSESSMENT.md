@@ -1,5 +1,5 @@
 # Judging self-assessment
-Task pitch-09, 6 December 2026. Honest internal scores, not a forecast of the jury's result.
+Task pitch-09 assessment, stage timing updated by pitch-12 on 6 December 2026. Honest internal scores, not a forecast of the jury's result.
 
 The supplied strategic brief provides the exact weights below; use them for planning. The public [official event page](https://hackathon.startuphungary.io/) confirms live product demonstration and mock disclosure, but we did not independently obtain the cited kickoff PDF or verify its exact weight table. Do not attribute additional unpublished rules to the organizers.
 
@@ -25,7 +25,7 @@ Completed during pitch-09:
 - Prepared scripts, Q&A and truth disclosures; corrected obsolete demo documentation.
 
 Before stage, in order:
-1. Operator and presenter rehearse the 180-second sequence twice on the projector. A scripted check does not measure spoken pacing.
+1. Operator and presenter rehearse the current 240-second sequence twice on the projector, followed by a separate 120-second Q&A. A scripted check does not measure spoken pacing.
 2. Check pending receipt, account identity and saved location. Keep Account data selected.
 3. Check one current cloud request and preloaded real-app fallback pages.
 4. If there is spare time before freeze, inspect an already available verified price pair; do not make catalog expansion or new code a dependency of the presentation.
@@ -34,7 +34,7 @@ Before stage, in order:
 ## What to emphasize and what to cut
 Keep: same intent/different owner evidence, three ordinary items, transparent store planning, one live confirmation, saved evidence and user control.
 
-Cut first: registration, full price-source dashboard, six-item regression list, architecture explanation, avatar styling, speculative business model. Keep the synthetic/estimated disclosures even when time is short.
+Cut first: registration, full price-source dashboard, six-item regression list, architecture explanation, avatar styling and a long speculative business discussion. The current four-minute pitch includes only a brief, explicitly unvalidated business hypothesis. Keep the synthetic/estimated disclosures even when time is short.
 
 ## After the event
 Evaluate on held-out realistic lists and manually checked product expectations. Run a consented household pilot and measure recommendation acceptance, correction burden, return usage, current physical-price coverage and realized comparable-basket savings after travel costs. Measure cloud/source cost and latency before making scale or unit-economics claims.

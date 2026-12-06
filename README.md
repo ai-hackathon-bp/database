@@ -60,7 +60,7 @@ The local defaults in `.env.example` are development placeholders. For deploymen
 
 Portable Anna/Coca-Cola and Bence/Pepsi demo profiles are now included. With the live app running and Node.js 22+, run `node scripts/demo-profiles.mjs` from this repository. It creates/resumes two isolated accounts, processes labelled synthetic receipt images with the configured live AI, and verifies the personalized results. Local credentials and links are written under ignored `.tools/demo-profiles/`; no shared password or database dump is committed. See [setup and recovery](docs/DEMO_PROFILES.md).
 
-Use the [three-minute English pitch](docs/PITCH.md) and [operator script](docs/DEMO_SCRIPT.md). Supporting documents: [jury Q&A](docs/JURY_QA.md), [honest judging assessment](docs/JUDGING_ASSESSMENT.md), [mocks and limitations](docs/MOCKS_AND_LIMITATIONS.md).
+Use the [four-minute English pitch + two-minute Q&A](docs/PITCH.md) and [operator script](docs/DEMO_SCRIPT.md). Supporting documents: [jury Q&A](docs/JURY_QA.md), [honest judging assessment](docs/JUDGING_ASSESSMENT.md), [mocks and limitations](docs/MOCKS_AND_LIMITATIONS.md).
 
 1. Prepare separate labelled demonstration accounts and synthetic receipt histories through the real review/confirmation flow. Normal guests start without fabricated history.
 2. Enter a simple list such as `cola, tej, kenyér`, review the items and show history-backed product suggestions.

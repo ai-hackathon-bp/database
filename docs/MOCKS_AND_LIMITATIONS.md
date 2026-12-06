@@ -1,7 +1,26 @@
 # Technical truth and presentation boundaries
 Task pitch-09; local Windows verification on 6 December 2026. This document distinguishes current rehearsal evidence from earlier tests and implemented-but-not-demonstrated capabilities.
 
-## Version and runtime
+## Pitch-12 claim audit — four-minute format
+
+Updated 6 December 2026 from source inspection and the deploy-11 handoff. No new runtime rehearsal or account mutation was performed for this documentation task. Current frontend deployment is a9fc261; the older version line below records the pitch-09 evidence baseline. The three-minute stage schedule is superseded by [the four-minute script](PITCH.md) and separate two-minute Q&A.
+
+| Supplied draft claim | Supported wording for this presentation |
+|---|---|
+| Every upload improves accuracy | Reviewed, confirmed purchases add evidence; background learning may use it. Improvement per receipt and predictive accuracy are not measured. Upload alone is not confirmation. |
+| It saves me money | Saving money is the goal. The selected demo baskets contain estimates; no verified or realized saving is demonstrated. Use “helps me spend better” as the current promise. |
+| Spending habits | Account data includes confirmed receipt counts, average/total recorded spending, product/category evidence and associations. Synthetic histories do not prove population patterns. |
+| Intended versus real spend | Shopping intent and receipt records are part of the application workflow. No validated intended-versus-actual spending analytics is demonstrated here. The prepared single-cola receipt is not a receipt for the newly entered three-item list. |
+| Time of day and distance travelled | Stored purchase timestamps and straight-line store distances do not establish validated shopping-time habits or an actual travelled route. Omit these claims from the current demo. |
+| Product popularity | Personal purchase counts are visible. A cross-customer popularity/intelligence product is not demonstrated. |
+| Mini-surveys after receipts | No implemented survey/questionnaire flow found in the inspected application source. Future experiment only, not a feature to promise or click. |
+| Rare and valuable consumer data | The link between intentions and confirmed choices is a potential source of business value. Uniqueness, buyer willingness to pay, retention, revenue and a defensible moat are unvalidated. |
+| Aggregated insights sold with consent | Proposed future business hypothesis. No commercial insights pipeline, anonymization guarantee, separate sharing opt-in flow or buyer agreement is implemented by this pitch task. |
+| It gets smarter | “It learns from what I confirm” describes the evidence loop. No per-user foundation-model training, guaranteed instant preference change or proven accuracy curve. |
+
+Source checks: frontend Profile.tsx/TwinAnalytics.tsx; backend ProfileService/TwinService; StoreService distanceType=STRAIGHT_LINE; ADR-0005 price model; existing receipt/semantic-worker evidence map below. A missing term search alone is not a proof of absence; claims are limited to what the inspected implementation and demo establish.
+
+## Version and runtime — pitch-09 baseline
 Current inspected/deployed application: frontend `40f7a816b95cff6d0abebde84239446d0672f167`; backend `ab3cd459463c102f19bcd98f11ea6744d98966b5`; database deployment baseline `73d8b642d7ca68ff9ac64fd11f1ff928d14b3d4e`; ai-runtime `b9eb10696adb1cb19369c1216678f06d21ef4099`. Flyway V19. Pitch-09 changes documentation and dedicated demo data, not application code.
 
 Local frontend http://localhost:5173, backend http://localhost:8081. Current AI provider: `openrouter/deepseek/deepseek-v4.1-flash`; optional local Ollama is stopped. Local web hosting is not fully local inference. Public shoppingt.win availability was not verified in this preparation.
