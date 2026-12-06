@@ -16,6 +16,8 @@ Set `OPENROUTER_API_KEY` in the ignored database `.env`, then run `sh scripts/st
 
 ## Shopping Twin profile and verification
 
+Windows update6December2026: frontend a9fc261 with the blue discovery map and Positron basemap is deployed at http://localhost:5173. Backend/data remain intact. Production build,32 unit tests,3 targeted map browser checks and actual mobile/profile smoke passed; [deployment handoff](docs/handoffs/2026-12-06-deploy-11.md). Refresh existing tabs to load the new assets.
+
 The `/profile` page shows a lazy interactive WebGL avatar, actual priced favorites, purchase evidence, semantic associations and correction/reset/privacy controls. Shopping review now includes a priced-product step before the map. Read [the implementation contract](docs/SHOPPING_TWIN.md) and [the final handoff](docs/handoffs/2026-12-05-shopping-twin-02.md).
 
 Windows on this PC: `./scripts/start-live-data.ps1 -BackendPort 8081`. The frontend is http://localhost:5173. For the actual two-owner receipt/learning test, run `AI_PROVIDER=openrouter RESTART_BACKEND=1 node scripts/verify-shopping-twin.mjs` from frontend (PowerShell: set the two `$env:` variables separately). The script uses labelled synthetic receipt images, real provider calls and real catalog prices; its test owners are deleted afterward. Restart verification is optional and applies only to the local `baskettwin-backend-1` container.
